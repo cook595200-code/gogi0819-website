@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="까치산의 특수 부위·뒷고기 전문점 고기처럼0819. 메뉴와 가격, 원형 불판 이야기, 돈키의 소식과 찾아오시는 길을 만나보세요.">
+  <meta property="og:title" content="고기처럼0819 · 한 점에 담은 정성">
+  <meta property="og:description" content="고기 한 점에도 정성을 담는다. 메뉴와 가게 이야기를 천천히 만나보세요.">
+  <meta property="og:type" content="website">
+  <title>고기처럼0819 · 한 점에 담은 정성</title>
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">메뉴로 바로 가기</a>
+<header class="header" id="top">
+  <a class="brand" href="#top" aria-label="고기처럼0819 처음으로">고기처럼<span>0819</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" type="button">메뉴 열기 <span aria-hidden="true">☰</span></button>
+  <nav id="nav" aria-label="주 메뉴">
+    <a href="#story">가게 이야기</a><a href="#menu">메뉴</a><a href="#letter">돈키의 소식</a><a href="#visit">오시는 길</a>
+  </nav>
+  <span class="header-note">까치산, 고기와 사람 사이</span>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="small-seal" aria-hidden="true">정성</span> 까치산 · 특수 부위와 뒷고기</p>
+      <h1 id="hero-title">고기 한 점에도<br><em>정성을</em> 담는다.</h1>
+      <p class="hero-intro">좋은 한 끼가 생각나는 날,<br>고기처럼0819에서 만나요.</p>
+      <a class="ink-button" href="#menu">메뉴 살펴보기 <span aria-hidden="true">＋</span></a>
+      <div class="hero-foot"><span class="fine-line"></span><span>고기지기 돈키의 작은 가게</span></div>
+    </div>
+    <figure class="hero-art">
+      <div class="photo-window"><img class="hero-photo" src="assets/mapdal.jpg" width="684" height="512" alt="매장에서 촬영한 맵달삼겹살과 김치, 콩나물" fetchpriority="high"></div>
+      <div class="photo-shade"></div>
+      <p class="vertical-note">한 점에 담은 마음</p>
+      <figcaption><span>맵달삼겹살 · 실물과 다를 수 있습니다</span><button id="motion-toggle" type="button" aria-pressed="false">움직임 멈춤 Ⅱ</button></figcaption>
+    </figure>
+    <div class="hero-bottom"><span>고기처럼0819</span><a href="#story">천천히, 가게 이야기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN</span></div>
+  </section>
+
+  <section class="story section-wrap" id="story" aria-labelledby="story-title">
+    <div class="section-kicker"><span class="red-mark"></span> 우리의 이야기</div>
+    <div class="story-layout">
+      <h2 id="story-title">고기와 사람,<br>그 사이의 <em>온기.</em></h2>
+      <div class="story-text"><p>안녕하세요. 고기지기 돈키입니다.</p><p>까치산에서 특수 부위와 뒷고기를 준비하고 있어요.<br>처음 오셨다면 메뉴부터 천천히 둘러보세요.<br>궁금한 고기는 편하게 물어봐 주시고요.</p><p>고기를 고르는 시간부터 함께하는 식사까지,<br>작은 한 끼에도 마음을 보태겠습니다.</p><span class="signature">고기지기 돈키 드림</span></div>
+    </div>
+    <div class="landscape" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 130 Q90 110 150 118 T310 98 Q370 85 440 110 T600 94 Q670 75 710 93 T840 82 Q940 110 1010 91 T1200 100 L1200 150 L0 150Z" fill="#dddcd2"/><path d="M0 144 Q100 135 200 142 T440 123 Q500 115 575 132 T760 121 Q830 100 890 120 T1200 116 L1200 150 L0 150Z" fill="#c8cec3" opacity=".6"/></svg></div>
+  </section>
+
+  <section class="menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="section-wrap">
+      <div class="menu-heading"><div><p class="section-kicker"><span class="red-mark"></span> 메뉴를 만나다</p><h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2></div><p>이름을 누르면 자세히 볼 수 있어요. <br>가격과 중량을 함께 살펴보세요.</p></div>
+      <div class="menu-tools"><div class="category-tabs" role="group" aria-label="메뉴 종류"><button type="button" data-category="고기 단품" aria-pressed="true">고기 단품</button><button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button><button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button><button type="button" data-category="점심식사" aria-pressed="false">점심</button><button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button><button type="button" data-category="전체" aria-pressed="false">전체</button></div><label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label></div>
+      <p id="menu-count" class="menu-count" aria-live="polite">전체 36개 메뉴</p>
+      <div class="menu-grid" id="menu-grid">{{MENU_CARDS}}</div>
+      <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
+      <div class="menu-bottom"><p>모듬구이에는 꼬들살 · 항정살 · 양념뽈살 · 삼겹살이 함께합니다.</p><p>금액 단위 원 · 고기 중량 g · 메뉴를 선택하면 상세 정보를 볼 수 있어요.</p></div>
+    </div>
+  </section>
+
+  <section class="grill section-wrap" aria-labelledby="grill-title"><div class="grill-copy"><p class="section-kicker"><span class="red-mark"></span> 불판 위의 작은 이야기</p><h2 id="grill-title">고기는 굽고,<br>된장국은 <em>따뜻하게.</em></h2><p>고기 드시다가 된장국 한 숟갈, 좋잖아요.<br>반합은 불판 오른쪽 자리에 끼워 두세요.<br>고기 굽는 쪽과 불을 따로 조절할 수 있어요.</p><p>옆에서는 김치와 콩나물도 함께 구워 보세요.<br>처음 오셨다면 돈키에게 편하게 물어봐 주세요.</p></div><div class="grill-note"><div class="note-seal" aria-hidden="true">온기</div><p>한 상을<br>천천히<br>즐기는 시간.</p><span>고기처럼0819의 식탁에서</span></div></section>
+
+  <section class="letter-section" id="letter" aria-labelledby="letter-title"><div class="section-wrap letter-layout"><div><p class="section-kicker"><span class="red-mark"></span> 가게 소식 · 11</p><h2 id="letter-title">돈키가 보내는<br><em>짧은 편지.</em></h2></div><article class="letter-paper"><span class="letter-label">이웃님들께</span><h3>고기 드시다가,<br>된장국 한 숟갈.</h3><p>이웃님들, 돈키입니다.</p><p>고기 굽는 동안 된장국도 따뜻하게 드시면 좋겠어서,<br class="desktop-br"> 반합을 불판 옆에 둘 수 있게 준비했어요.</p><p>오늘 저녁, 편하게 들러주세요.<br>반갑게 맞겠습니다.</p><p class="letter-sign">고기지기 돈키 드림</p><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">가게 이야기 더 읽기 <span aria-hidden="true">＋</span></a></article></div></section>
+
+  <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
+</main>
+<footer><a class="brand" href="#top">고기처럼<span>0819</span></a><p>한 점에 담은 정성, 함께하는 한 끼.</p><span>© 고기처럼0819</span><a class="back-top" href="#top" aria-label="맨 위로">↑</a></footer>
+<dialog id="menu-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button><div id="detail-image"></div><p id="detail-category" class="section-kicker"></p><h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-price" class="detail-price"></p><p id="detail-description"></p><p id="detail-extra" class="detail-extra" hidden></p><a href="tel:01086971527" class="detail-contact">메뉴가 궁금하면 전화로 물어보세요</a></div></dialog>
+<script type="application/json" id="menu-data">{{MENU_JSON}}</script>
+</body></html>

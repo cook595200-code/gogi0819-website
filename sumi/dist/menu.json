@@ -1,0 +1,265 @@
+{
+  "brand": "고기처럼0819",
+  "items": [
+    {
+      "id": "meat_01",
+      "category": "고기 단품",
+      "name_ko": "꼬들살(덜미살)",
+      "price_krw": 15000,
+      "weight_g": 180,
+      "price_per_100g_krw": 8333,
+      "photo": "assets/ggodeul.jpg"
+    },
+    {
+      "id": "meat_02",
+      "category": "고기 단품",
+      "name_ko": "항정살",
+      "price_krw": 16000,
+      "weight_g": 180,
+      "price_per_100g_krw": 8889,
+      "photo": "assets/hangjeong.jpg"
+    },
+    {
+      "id": "meat_03",
+      "category": "고기 단품",
+      "name_ko": "양념뽈살",
+      "price_krw": 15000,
+      "weight_g": 180,
+      "price_per_100g_krw": 8333
+    },
+    {
+      "id": "meat_04",
+      "category": "고기 단품",
+      "name_ko": "삼겹살",
+      "price_krw": 15000,
+      "weight_g": 180,
+      "price_per_100g_krw": 8333,
+      "photo": "assets/samgyeop.jpg"
+    },
+    {
+      "id": "meat_05",
+      "category": "고기 단품",
+      "name_ko": "양념갈비(멍석갈비)",
+      "price_krw": 16000,
+      "weight_g": 300,
+      "price_per_100g_krw": 5333,
+      "photo": "assets/galbi.jpg"
+    },
+    {
+      "id": "meat_06",
+      "category": "고기 단품",
+      "name_ko": "맵달삼겹살",
+      "price_krw": 16000,
+      "weight_g": 180,
+      "price_per_100g_krw": 8889,
+      "photo": "assets/mapdal.jpg"
+    },
+    {
+      "id": "assorted_01",
+      "category": "모듬구이",
+      "name_ko": "모듬구이 한판",
+      "price_krw": 33000,
+      "weight_g": 480,
+      "price_per_100g_krw": 6875,
+      "servings": 2.5,
+      "photo": "assets/assorted.jpg"
+    },
+    {
+      "id": "assorted_02",
+      "category": "모듬구이",
+      "name_ko": "모듬구이 중판",
+      "price_krw": 39000,
+      "weight_g": 580,
+      "price_per_100g_krw": 6724,
+      "servings": 3.0
+    },
+    {
+      "id": "assorted_03",
+      "category": "모듬구이",
+      "name_ko": "모듬구이 대판",
+      "price_krw": 45000,
+      "weight_g": 700,
+      "price_per_100g_krw": 6429,
+      "servings": 3.5
+    },
+    {
+      "id": "assorted_04",
+      "category": "모듬구이",
+      "name_ko": "모듬구이 왕판",
+      "price_krw": 53000,
+      "weight_g": 900,
+      "price_per_100g_krw": 5889,
+      "servings": 4.5
+    },
+    {
+      "id": "side_01",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "볶음밥(불판 교체)",
+      "price_krw": 3000
+    },
+    {
+      "id": "side_02",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "샐러드 추가",
+      "price_krw": 2000
+    },
+    {
+      "id": "side_03",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "된장국 추가",
+      "price_krw": 1000
+    },
+    {
+      "id": "side_04",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "계란찜 추가",
+      "price_krw": 2000,
+      "photo": "assets/egg.jpg"
+    },
+    {
+      "id": "side_05",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "묵사발",
+      "price_krw": 5000
+    },
+    {
+      "id": "side_06",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "공기밥",
+      "price_krw": 1500
+    },
+    {
+      "id": "side_07",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "즉석라면(셀프)",
+      "price_krw": 4000
+    },
+    {
+      "id": "side_08",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "열무국수",
+      "price_krw": 6000
+    },
+    {
+      "id": "side_09",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "물냉면",
+      "price_krw": 6000
+    },
+    {
+      "id": "side_10",
+      "category": "추가 메뉴 및 식사류",
+      "name_ko": "비빔냉면",
+      "price_krw": 6000
+    },
+    {
+      "id": "lunch_01",
+      "category": "점심식사",
+      "name_ko": "제육",
+      "price_krw": 10000
+    },
+    {
+      "id": "lunch_02",
+      "category": "점심식사",
+      "name_ko": "김치찌개",
+      "price_krw": 10000
+    },
+    {
+      "id": "lunch_03",
+      "category": "점심식사",
+      "name_ko": "열무국수/냉면",
+      "price_krw": 10000
+    },
+    {
+      "id": "drink_01",
+      "category": "주류 및 음료",
+      "name_ko": "산토리 하이볼",
+      "price_krw": 11000
+    },
+    {
+      "id": "drink_02",
+      "category": "주류 및 음료",
+      "name_ko": "하이볼 샷 추가",
+      "price_krw": 4000
+    },
+    {
+      "id": "drink_03",
+      "category": "주류 및 음료",
+      "name_ko": "토닉워터",
+      "price_krw": 2000
+    },
+    {
+      "id": "drink_04",
+      "category": "주류 및 음료",
+      "name_ko": "셀프 레드락 생맥주 소(280cc)",
+      "price_krw": 3000,
+      "volume_cc": 280
+    },
+    {
+      "id": "drink_05",
+      "category": "주류 및 음료",
+      "name_ko": "셀프 레드락 생맥주 대(450cc)",
+      "price_krw": 5000,
+      "volume_cc": 450
+    },
+    {
+      "id": "drink_06",
+      "category": "주류 및 음료",
+      "name_ko": "맥주",
+      "price_krw": 5000
+    },
+    {
+      "id": "drink_07",
+      "category": "주류 및 음료",
+      "name_ko": "소주",
+      "price_krw": 5000
+    },
+    {
+      "id": "drink_08",
+      "category": "주류 및 음료",
+      "name_ko": "청하",
+      "price_krw": 6000
+    },
+    {
+      "id": "drink_09",
+      "category": "주류 및 음료",
+      "name_ko": "국순당 생막걸리",
+      "price_krw": 4500
+    },
+    {
+      "id": "drink_10",
+      "category": "주류 및 음료",
+      "name_ko": "코카콜라",
+      "price_krw": 2500
+    },
+    {
+      "id": "drink_11",
+      "category": "주류 및 음료",
+      "name_ko": "제로콜라",
+      "price_krw": 2500
+    },
+    {
+      "id": "drink_12",
+      "category": "주류 및 음료",
+      "name_ko": "환타 파인애플",
+      "price_krw": 2500
+    },
+    {
+      "id": "drink_13",
+      "category": "주류 및 음료",
+      "name_ko": "환타 오렌지",
+      "price_krw": 2500
+    }
+  ],
+  "assorted_composition": [
+    "꼬들살",
+    "항정살",
+    "양념뽈살",
+    "삼겹살"
+  ],
+  "base_table_setting": [
+    "샐러드 또는 묵사발",
+    "계란찜",
+    "된장찌개"
+  ]
+}
