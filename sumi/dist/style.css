@@ -82,3 +82,68 @@ body{font-size:18px}
  .detail-meta,#detail-description,.detail-extra,.detail-contact{font-size:18px}
  .detail-photo-caption{font-size:16px}
 }
+
+
+/* Official menu board hero display: full visibility, no dark filter, no cropping, zoom modal. */
+html,body{overflow-x:clip}
+.hero-art.hero-menu-board{background:#f7f5ef;border:1px solid #cfd2c4;display:flex;flex-direction:column;box-shadow:0 10px 26px #25292310}
+.hero-art.hero-menu-board:before{display:none}
+.hero-menu-board .photo-window{position:relative;inset:auto;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#f7f5ef;display:flex;align-items:center;justify-content:center;padding:12px}
+.hero-zoom-trigger{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;height:100%;padding:0;border:0;background:transparent}
+.hero-menu-board .hero-photo{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;display:block;animation:none!important;filter:none!important;transform:none!important}
+.hero-menu-board figcaption{position:relative;inset:auto;flex:0 0 auto;background:#efede4;color:var(--ink);border-top:1px solid #d8d8cc;padding:12px 20px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero-menu-board figcaption button{background:var(--ink);color:#fff;border:0;padding:10px 16px;font-size:16px;min-height:48px;white-space:nowrap}
+.hero-menu-board figcaption button:hover{background:var(--red)}
+.board-dialog{max-width:min(920px,calc(100vw - 24px));width:920px;max-height:calc(100svh - 24px);padding:0;background:var(--paper)}
+.board-dialog-inner{display:flex;flex-direction:column;max-height:calc(100svh - 28px)}
+.board-dialog-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:#efede4}
+.board-dialog-bar h2{font-size:20px;line-height:1.4;margin:0}
+.board-dialog-bar .dialog-close{position:static;background:transparent}
+.board-dialog-inner img{width:100%;height:auto;max-height:calc(100svh - 108px);object-fit:contain;display:block;background:#f7f5ef;padding:12px}
+@media(min-width:761px) and (max-width:1100px){
+ .hero-art.hero-menu-board{align-self:center;height:auto;max-height:calc(100% - 36px)}
+ .hero-menu-board .photo-window{padding:10px}
+ .hero-menu-board .hero-photo{height:auto;max-height:660px}
+ .hero-menu-board figcaption{padding:12px 14px;flex-wrap:nowrap;gap:8px;left:auto;right:auto}
+ .hero-menu-board figcaption button{padding:10px 12px;font-size:16px}
+}
+@media(max-width:760px){
+ .hero h1{white-space:normal}
+ .hero-art.hero-menu-board{align-self:stretch;height:auto;max-height:none;width:88%;max-width:88%;margin:0 6% 15px}
+ .hero-menu-board .photo-window{display:block;padding:8px;flex:none}
+ .hero-zoom-trigger{display:block;width:100%;height:auto}
+ .hero-menu-board .hero-photo{width:100%;height:auto;max-height:none}
+ .hero-menu-board figcaption{padding:12px 14px;display:flex;flex-direction:row;justify-content:space-between;align-items:center;bottom:auto;left:auto;right:auto}
+ .hero-menu-board figcaption button{justify-self:auto;font-size:16px;padding:10px 14px}
+}
+
+
+/* Menu detail modal footer: Monki QR (110x110px centered) and ready-to-use KakaoTalk button style. */
+.detail-actions{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.detail-actions .detail-contact{border-top:0;margin-top:0;padding-top:0;min-height:auto;display:inline-flex;align-items:center;justify-content:center}
+.kakao-chat-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:52px;padding:12px 20px;border-radius:10px;background:#FEE500;color:#191919;font-size:18px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 2px 6px #19191918;transition:filter .2s ease}
+.kakao-chat-btn:hover{filter:brightness(.95)}
+.monki-qr-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%}
+.monki-qr-box img{width:110px;height:110px;object-fit:contain;display:block;background:#fff;padding:6px;border:1px solid var(--line);border-radius:8px}
+.monki-qr-box p{margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
+@media(max-width:760px){
+ .detail-actions{margin-top:20px;padding-top:18px;gap:14px}
+ .kakao-chat-btn{max-width:100%;font-size:17px}
+ .monki-qr-box p{font-size:16px}
+}
+
+/* Menu search bar KakaoTalk inquiry button placed right before menu search input. */
+.menu-search-group{display:flex;align-items:center;gap:14px;margin-left:auto;max-width:100%}
+.kakao-inline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;background:#FEE500;color:#191919;font-size:18px;font-weight:700;line-height:1.35;white-space:nowrap;text-align:center;box-shadow:0 2px 6px #19191918;transition:filter .2s ease}
+.kakao-inline-btn:hover{filter:brightness(.95)}
+@media(min-width:761px) and (max-width:1240px){
+ .menu-tools{flex-direction:column;align-items:stretch;gap:8px;border-bottom:0}
+ .category-tabs{gap:22px;flex-wrap:wrap;border-bottom:1px solid #bfc6b6}
+ .menu-search-group{width:100%;margin-left:0;padding:10px 0;border-bottom:1px solid var(--line)}
+ .menu-search-group .search-label{flex:1 1 auto;width:auto;border-bottom:0}
+}
+@media(max-width:760px){
+ .menu-search-group{flex-direction:column;align-items:stretch;gap:10px;width:100%;margin-left:0;margin-top:12px}
+ .kakao-inline-btn{width:100%;min-height:50px;padding:12px 14px;font-size:17px;white-space:normal;word-break:keep-all}
+ .menu-search-group .search-label{margin-top:0}
+}

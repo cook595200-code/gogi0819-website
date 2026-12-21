@@ -32,11 +32,9 @@
       <a class="ink-button" href="#menu">메뉴 살펴보기 <span aria-hidden="true">＋</span></a>
       <div class="hero-foot"><span class="fine-line"></span><span>고기지기 돈키의 작은 가게</span></div>
     </div>
-    <figure class="hero-art">
-      <div class="photo-window"><img class="hero-photo" src="assets/mapdal.jpg" width="684" height="512" alt="매장에서 촬영한 맵달삼겹살과 김치, 콩나물" fetchpriority="high"></div>
-      <div class="photo-shade"></div>
-      <p class="vertical-note">한 점에 담은 마음</p>
-      <figcaption><span>맵달삼겹살 · 실물과 다를 수 있습니다</span><button id="motion-toggle" type="button" aria-pressed="false">움직임 멈춤 Ⅱ</button></figcaption>
+    <figure class="hero-art hero-menu-board">
+      <div class="photo-window"><button id="hero-zoom-open" class="hero-zoom-trigger" type="button" aria-label="고기처럼0819 공식 메뉴판 크게 보기"><img class="hero-photo" src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 (시골집 된장국 추가 2,000원 반영)" fetchpriority="high"></button></div>
+      <figcaption><span>고기처럼0819 공식 메뉴판</span><button id="hero-zoom-btn" type="button">크게 보기 ＋</button></figcaption>
     </figure>
     <div class="hero-bottom"><span>고기처럼0819</span><a href="#story">천천히, 가게 이야기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN STATION</span></div>
   </section>
@@ -53,7 +51,7 @@
   <section class="menu-section" id="menu" aria-labelledby="menu-title">
     <div class="section-wrap">
       <div class="menu-heading"><div><p class="section-kicker"><span class="red-mark"></span> 메뉴를 만나다</p><h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2></div><p>이름을 누르면 자세히 볼 수 있어요. <br>가격과 중량을 함께 살펴보세요.</p></div>
-      <div class="menu-tools"><div class="category-tabs" role="group" aria-label="메뉴 종류"><button type="button" data-category="고기 단품" aria-pressed="true">고기 단품</button><button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button><button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button><button type="button" data-category="점심식사" aria-pressed="false">점심</button><button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button><button type="button" data-category="전체" aria-pressed="false">전체</button></div><label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label></div>
+      <div class="menu-tools"><div class="category-tabs" role="group" aria-label="메뉴 종류"><button type="button" data-category="고기 단품" aria-pressed="true">고기 단품</button><button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button><button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button><button type="button" data-category="점심식사" aria-pressed="false">점심</button><button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button><button type="button" data-category="전체" aria-pressed="false">전체</button></div><div class="menu-search-group"><a href="https://open.kakao.com/o/s4lbxv2i" class="kakao-inline-btn" target="_blank" rel="noopener noreferrer">궁금하면 카톡으로 물어보세요</a><label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label></div></div>
       <p id="menu-count" class="menu-count" aria-live="polite">전체 36개 메뉴</p>
       <div class="menu-grid" id="menu-grid">{{MENU_CARDS}}</div>
       <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
@@ -68,6 +66,7 @@
   <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
 </main>
 <footer><a class="brand" href="#top">고기처럼<span>0819</span></a><p>한 점에 담은 정성, 함께하는 한 끼.</p><span>© 고기처럼0819</span><a class="back-top" href="#top" aria-label="맨 위로">↑</a></footer>
-<dialog id="menu-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button><div id="detail-image"></div><p id="detail-category" class="section-kicker"></p><h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-price" class="detail-price"></p><p id="detail-description"></p><p id="detail-extra" class="detail-extra" hidden></p><a href="tel:01086971527" class="detail-contact">메뉴가 궁금하면 전화로 물어보세요</a></div></dialog>
+<dialog id="menu-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button><div id="detail-image"></div><p id="detail-category" class="section-kicker"></p><h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-price" class="detail-price"></p><p id="detail-description"></p><p id="detail-extra" class="detail-extra" hidden></p><div class="detail-actions"><div class="monki-qr-box"><img src="assets/monki_qr.png" width="110" height="110" alt="먼키(MONKI) 가입용 QR코드" loading="lazy"><p>휴대폰 카메라로 스캔해 먼키에 가입해 보세요</p></div></div></div></dialog>
+<dialog id="menu-board-dialog" class="board-dialog" aria-labelledby="board-dialog-title"><div class="board-dialog-inner"><div class="board-dialog-bar"><h2 id="board-dialog-title">고기처럼0819 공식 메뉴판</h2><button id="board-dialog-close" class="dialog-close" type="button" aria-label="메뉴판 크게 보기 닫기">×</button></div><img src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 크게 보기"></div></dialog>
 <script type="application/json" id="menu-data">{{MENU_JSON}}</script>
 </body></html>

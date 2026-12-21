@@ -95,17 +95,39 @@ if (initialId && items.has(initialId)) {
   document.getElementById('menu').scrollIntoView();openDetail(initialId, document.querySelector(`[data-item="${initialId}"]`));
 }
 const motion = document.getElementById('motion-toggle');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduceMotion.matches;
-function updateMotion() {
-  document.body.classList.toggle('motion-paused', paused);
-  motion.setAttribute('aria-pressed', String(paused));
-  motion.textContent = paused ? '움직임 재생 ▷' : '움직임 멈춤 Ⅱ';
-  if (reduceMotion.matches) {motion.textContent = '정지 화면';motion.disabled = true;} else motion.disabled = false;
+if (motion) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduceMotion.matches;
+  function updateMotion() {
+    document.body.classList.toggle('motion-paused', paused);
+    motion.setAttribute('aria-pressed', String(paused));
+    motion.textContent = paused ? '움직임 재생 ▷' : '움직임 멈춤 Ⅱ';
+    if (reduceMotion.matches) {motion.textContent = '정지 화면';motion.disabled = true;} else motion.disabled = false;
+  }
+  motion.addEventListener('click', () => {paused = !paused;updateMotion();});
+  reduceMotion.addEventListener('change', () => {paused = reduceMotion.matches;updateMotion();});
+  updateMotion();
 }
-motion.addEventListener('click', () => {paused = !paused;updateMotion();});
-reduceMotion.addEventListener('change', () => {paused = reduceMotion.matches;updateMotion();});
-updateMotion();
+const boardDialog = document.getElementById('menu-board-dialog');
+const boardClose = document.getElementById('board-dialog-close');
+function openBoardDialog() {
+  if (!boardDialog) return;
+  boardDialog.showModal();
+  document.body.classList.add('modal-open');
+}
+['hero-zoom-open', 'hero-zoom-btn'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', openBoardDialog);
+});
+if (boardClose && boardDialog) {
+  boardClose.addEventListener('click', () => boardDialog.close());
+  boardDialog.addEventListener('click', event => {
+    if (event.target !== boardDialog) return;
+    const rect = boardDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) boardDialog.close();
+  });
+  boardDialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+}
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.getElementById('nav');
 navToggle.addEventListener('click', () => {
