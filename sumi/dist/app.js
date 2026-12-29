@@ -345,9 +345,8 @@
   let currentDetailId = null;
 
   function description(item) {
-    if (item.id === 'meat_06') return '맵달삼겹살은 매장에서 드시는 메뉴(16,000원)와 조리 완료 포장 메뉴(19,000원)를 구분해 준비합니다. 포장 담기 시 조리 포장 가격 19,000원이 적용됩니다.';
-    if (item.category === '모듬구이') return '꼬들살, 항정살, 양념뽈살, 삼겹살을 함께 준비하는 모듬구이입니다.';
-    if (item.category === '고기 단품') return `${item.weight_g}g으로 준비하는 고기 단품 메뉴입니다. 궁금한 점은 돈키에게 편하게 물어봐 주세요.`;
+    if (item.category === '모듬구이') return '꼬들살, 항정살, 양념뽈살, 삼겹살을 함께 준비하는 모듬구이입니다. 포장 주문 시 기본으로 상추·쌈장·마늘·쌈무가 포함됩니다.';
+    if (item.category === '고기 단품') return `${item.weight_g}g으로 준비하는 고기 단품 메뉴입니다. 1인분 주문 시 기본으로 상추·쌈장·마늘·쌈무가 포함되며, 나머지 메뉴는 추가로 주문하실 수 있어요.`;
     if (item.category === '점심식사') return '점심에 준비하는 메뉴입니다. 자세한 구성과 이용 가능 시간은 매장에 물어봐 주세요.';
     if (item.id === 'side_01') return '불판을 교체하고 준비하는 볶음밥입니다.';
     if (item.id === 'side_07') return '직접 조리해 드시는 셀프 즉석라면 메뉴입니다.';
@@ -378,9 +377,9 @@
     document.getElementById('detail-description').textContent = description(item);
 
     const extra = document.getElementById('detail-extra');
-    if (item.id === 'meat_06') {
+    if (item.category === '고기 단품' || item.category === '모듬구이') {
       extra.hidden = false;
-      extra.textContent = '조리 완료 포장 19,000원: 굽기 전 180g 이상, 반찬·포장·수저 포함(공깃밥·냉면 별도), 준비 약 30분 소요.';
+      extra.textContent = '고기 1인분 포장 기본 구성: 상추 · 쌈장 · 마늘 · 쌈무 포함 (그 외 식사·사이드는 추가 주문). 도착 1시간 전 카톡(ID: kim8380) 또는 문자(010-8697-1527)로 미리 연락 주시면 도착 5분 전에 따뜻하게 완료해 드립니다.';
     } else if (item.is_alcohol) {
       extra.hidden = false;
       extra.textContent = '주류 메뉴입니다. 포장 픽업 시 매장에서 성인 신분증을 확인합니다.';
@@ -582,7 +581,7 @@
 
     const accountText = bank.account_ready
       ? `${bank.bank_name} ${bank.account_number} (예금주: ${bank.account_holder})`
-      : '입금 계좌 입력 예정 (주문서 카톡 전송 또는 010-8697-1527 전화 시 즉시 안내)';
+      : '입금 계좌 입력 예정 (카톡 ID: kim8380 또는 문자 010-8697-1527로 주문서 전송 시 즉시 안내)';
     document.getElementById('tr-account-text').textContent = accountText;
 
     const orderStatusEl = document.getElementById('tr-order-status');
@@ -739,10 +738,24 @@
       renderMyOrders();
       renderTransferStep(order);
     }
-    await copyText(buildOrderSlip(order), '주문서를 복사했습니다. 카톡 채팅창에 붙여넣기해 전송해 주세요!');
-    const bank = getBankConfig();
-    window.open(bank.kakao_chat_url || 'https://open.kakao.com/o/s4lbxv2i', '_blank', 'noopener,noreferrer');
+    await copyText(buildOrderSlip(order), '주문서를 복사했습니다! 카카오톡(ID: kim8380) 또는 문자(010-8697-1527)로 붙여넣어 보내주세요.');
   });
+
+  ['btn-copy-kakao-id', 'btn-copy-kakao-id-top'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      const bank = getBankConfig();
+      copyText(bank.kakao_id || 'kim8380', '카카오톡 ID (kim8380)를 복사했습니다! 카톡 친구 추가 후 주문서를 보내주세요.');
+    });
+  });
+
+  const smsBtn = document.getElementById('btn-send-sms');
+  if (smsBtn) {
+    smsBtn.addEventListener('click', () => {
+      const order = findOrderById(currentTransferOrderId);
+      if (order) copyText(buildOrderSlip(order), '주문서를 복사했습니다. 문자 창에 붙여넣기해 전송해 주세요!');
+    });
+  }
 
   document.getElementById('btn-go-my-orders').addEventListener('click', () => {
     checkoutDialog.close();

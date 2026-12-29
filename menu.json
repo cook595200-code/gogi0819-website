@@ -8,10 +8,11 @@
     "account_number": "입금 계좌 입력 예정",
     "account_holder": "예금주 입력 예정",
     "account_ready": false,
+    "kakao_id": "kim8380",
     "kakao_chat_url": "https://open.kakao.com/o/s4lbxv2i",
     "store_phone": "010-8697-1527",
-    "takeout_hours": "12:00 ~ 14:00 / 15:30 ~ 22:30 (휴게시간 14:30 ~ 15:30)",
-    "prep_notice": "맵달삼겹살 조리 포장은 약 30분 소요됩니다. 입금 확인 후 주문을 최종 확정해 드립니다."
+    "prep_notice": "가급적 도착 1시간 전(퇴근하시기 전)에 카톡(ID: kim8380)이나 문자(010-8697-1527)로 미리 주문해 주시면 도착 5분 전에 딱 맞춰 따뜻하게 준비해 놓겠습니다.",
+    "meat_base_included": "상추 · 쌈장 · 마늘 · 쌈무"
   },
   "items": [
     {
@@ -78,12 +79,12 @@
       "category": "고기 단품",
       "name_ko": "맵달삼겹살",
       "price_krw": 16000,
-      "takeout_price_krw": 19000,
+      "takeout_price_krw": 16000,
       "weight_g": 180,
       "price_per_100g_krw": 8889,
       "photo": "assets/mapdal.jpg",
       "is_alcohol": false,
-      "takeout_note": "조리 완료 포장 19,000원 (굽기 전 180g 이상 · 반찬·포장·수저 포함 · 공깃밥/냉면 별도 · 준비 약 30분)"
+      "takeout_note": "공식 메뉴판 가격 그대로 · 기본 상추·쌈장·마늘·쌈무 포함"
     },
     {
       "id": "assorted_01",
