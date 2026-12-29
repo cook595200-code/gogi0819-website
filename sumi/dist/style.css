@@ -45,8 +45,8 @@ button[hidden],[hidden]{display:none!important}
 /* Hero with Blurred Photo Background & Strong Brand Presence */
 .hero{position:relative;isolation:isolate;min-height:700px;padding:44px 0 84px;overflow:hidden;background:#1b1815;color:#faf8f2}
 .hero-bg-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hero-bg-fill{position:absolute;inset:-24px;background:url("assets/hero-bg.jpg") center 28% / cover no-repeat;filter:blur(14px) brightness(.52) saturate(1.06);transform:scale(1.06)}
-.hero-bg-focus{position:absolute;inset:0;background:url("assets/hero-bg.jpg") center 18% / auto 104% no-repeat;filter:blur(2.8px) brightness(.72) saturate(1.06);opacity:.68;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+.hero-bg-fill{position:absolute;inset:-24px;background:url("assets/hero-bg.jpg?v=2") center 28% / cover no-repeat;filter:blur(14px) brightness(.52) saturate(1.06);transform:scale(1.06)}
+.hero-bg-focus{position:absolute;inset:0;background:url("assets/hero-bg.jpg?v=2") center 18% / auto 104% no-repeat;filter:blur(2.8px) brightness(.72) saturate(1.06);opacity:.68;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
 .hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(95deg,rgba(18,15,12,.84) 0%,rgba(18,15,12,.56) 48%,rgba(18,15,12,.72) 100%)}
 
 .hero-inner{position:relative;z-index:2;width:90%;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;min-height:580px}
