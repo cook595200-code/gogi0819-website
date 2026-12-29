@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>고기처럼0819 · 사장님 포장 주문·입금·현금영수증 관리</title>
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding-bottom:60px}
+    .admin-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 5%;background:var(--ink);color:#fff}
+    .admin-header .brand{color:#fff}
+    .admin-header-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-link-btn{background:#fff;color:var(--ink);padding:10px 16px;min-height:46px;border-radius:8px;font-size:17px;font-weight:700;display:inline-flex;align-items:center}
+    .admin-wrap{width:92%;max-width:1240px;margin:28px auto;display:grid;gap:24px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .kpi-card{background:#fff;border:1px solid #cfd2c4;border-radius:12px;padding:18px 20px}
+    .kpi-card span{display:block;font-size:16px;color:var(--muted)}
+    .kpi-card strong{display:block;font-size:32px;margin-top:6px;font-family:Georgia,serif}
+    .kpi-card.kpi-alert{border:2px solid var(--red);background:#fdf5f4}
+    .kpi-card.kpi-alert strong{color:var(--red)}
+    .kpi-card.kpi-ok{border:2px solid var(--green);background:#f3f8f2}
+    .kpi-card.kpi-ok strong{color:var(--green-dark)}
+
+    .admin-panel{background:#fff;border:1px solid #cfd2c4;border-radius:12px;padding:22px;display:grid;gap:14px}
+    .admin-panel h2{font-size:24px;line-height:1.4}
+    .admin-panel p{font-size:16px;color:var(--muted);line-height:1.65}
+    .admin-textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #adb4a7;border-radius:8px;font-size:16px;line-height:1.6;resize:vertical}
+    .admin-btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+    .filter-btn{background:#fff;color:var(--ink);border:1px solid #bfc6b6;padding:10px 16px;min-height:48px;border-radius:999px;font-size:17px;font-weight:600}
+    .filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+    .admin-orders-list{display:grid;gap:18px}
+    .admin-order-card{background:#fff;border:1px solid #cfd2c4;border-radius:12px;padding:22px;display:grid;gap:14px}
+    .admin-order-card.card-needs-issue{border-left:6px solid var(--red)}
+    .admin-order-card.card-confirmed{border-left:6px solid var(--green)}
+    .admin-order-card.card-waiting{border-left:6px solid var(--amber)}
+
+    .admin-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .admin-order-title{font-size:21px;font-weight:700}
+    .admin-order-sub{font-size:16px;color:var(--muted);margin-top:4px}
+    .admin-order-items{background:#f7f5ef;padding:14px 16px;border-radius:8px;font-size:18px;line-height:1.7}
+    .admin-order-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .admin-box{border:1px solid #d5d7ca;border-radius:10px;padding:16px;display:grid;gap:10px;align-content:start}
+    .admin-box h3{font-size:19px;font-family:var(--sans);font-weight:700}
+    .admin-box p{font-size:16px;line-height:1.6;margin:0}
+    .admin-box.box-alert{background:#fdf5f4;border-color:#e4bdb6}
+    .admin-box.box-locked{background:#f3f4f1;border-color:#cfd2c4}
+    .admin-box.box-done{background:#eef6ed;border-color:#b2d4b0}
+
+    .btn-confirm-deposit{background:var(--green);color:#fff;border:0;padding:12px 18px;min-height:50px;border-radius:8px;font-size:18px;font-weight:700}
+    .btn-confirm-deposit:hover{background:var(--green-dark)}
+    .btn-issue-receipt{background:var(--red);color:#fff;border:0;padding:12px 18px;min-height:50px;border-radius:8px;font-size:18px;font-weight:700}
+    .btn-issue-receipt:hover{filter:brightness(.9)}
+    .btn-issue-receipt:disabled,.btn-locked{background:#d4d6cf;color:#555952;border:1px solid #bfc2ba;padding:12px 18px;min-height:48px;border-radius:8px;font-size:17px;font-weight:700;cursor:not-allowed}
+    .btn-danger-outline{background:#fff;color:var(--red);border:1px solid #d6a9a3;padding:10px 14px;min-height:46px;border-radius:8px;font-size:16px;font-weight:700}
+
+    .bank-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .bank-settings-grid input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #adb4a7;border-radius:8px;font-size:17px}
+    @media(max-width:920px){
+      .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .admin-order-grid,.bank-settings-grid{grid-template-columns:1fr}
+    }
+  </style>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+<header class="admin-header">
+  <a class="brand" href="index.html">고기처럼<span>0819</span> · 사장님 주문관리</a>
+  <div class="admin-header-actions">
+    <a class="admin-link-btn" href="index.html">손님용 홈페이지 보기</a>
+  </div>
+</header>
+
+<main class="admin-wrap">
+  <section class="kpi-grid" aria-label="주문 현황 요약">
+    <div class="kpi-card">
+      <span>입금 확인 대기</span>
+      <strong id="kpi-waiting">0건</strong>
+    </div>
+    <div class="kpi-card kpi-ok">
+      <span>주문 최종 확정</span>
+      <strong id="kpi-confirmed">0건</strong>
+    </div>
+    <div class="kpi-card kpi-alert">
+      <span>현금영수증 발급 필요</span>
+      <strong id="kpi-needs-issue">0건</strong>
+    </div>
+    <div class="kpi-card">
+      <span>미발급 / 발급 완료</span>
+      <strong id="kpi-receipt-done">0 / 0</strong>
+    </div>
+  </section>
+
+  <section class="admin-panel" aria-labelledby="import-title">
+    <h2 id="import-title">1. 카톡 주문서 붙여넣기 등록</h2>
+    <p>손님이 카톡으로 보낸 주문서 전체(<code>[GOGI-ORDER-CODE:...]</code> 포함)를 붙여 넣고 <strong>[주문 등록]</strong>을 누르면 바로 목록에 추가됩니다. 같은 브라우저에서 손님이 주문한 건은 자동으로 표시됩니다.</p>
+    <label for="import-text" class="sr-only">카톡 주문서 붙여넣기</label>
+    <textarea id="import-text" class="admin-textarea" placeholder="손님이 보낸 주문서 문구 전체를 여기에 붙여 넣으세요..."></textarea>
+    <div class="admin-btn-row">
+      <button type="button" id="btn-import-order" class="btn-primary">주문 등록하기</button>
+      <button type="button" id="btn-export-json" class="btn-outline-sm">주문 목록 백업(.json)</button>
+      <label class="btn-outline-sm" style="cursor:pointer">
+        백업 파일 불러오기
+        <input id="file-import-json" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+    <p id="import-msg" class="inline-feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="admin-panel" aria-labelledby="bank-title">
+    <details>
+      <summary style="font-size:20px;font-weight:700;cursor:pointer" id="bank-title">2. 이 기기 입금 계좌 안내 미리보기 설정 (선택)</summary>
+      <p style="margin-top:10px">공개 홈페이지 전체에 계좌를 반영하려면 <code>menu.json</code>의 <code>order_config</code>를 수정해야 합니다. 아래 입력은 이 브라우저에서 계좌 안내가 어떻게 보이는지 바로 시험해 보는 용도입니다.</p>
+      <div class="bank-settings-grid" style="margin-top:12px">
+        <input id="cfg-bank" type="text" placeholder="은행명 (예: 국민은행)">
+        <input id="cfg-account" type="text" placeholder="계좌번호">
+        <input id="cfg-holder" type="text" placeholder="예금주">
+      </div>
+      <div class="admin-btn-row" style="margin-top:12px">
+        <button type="button" id="btn-save-bank" class="btn-secondary">이 기기에 임시 저장</button>
+        <button type="button" id="btn-reset-bank" class="btn-outline-sm">기본값(입력 예정)으로 초기화</button>
+      </div>
+      <p id="bank-msg" class="inline-feedback" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <h2 id="list-title" style="font-size:26px;margin-bottom:14px">3. 포장 주문 · 입금 확인 · 현금영수증 처리 목록</h2>
+    <div class="filter-bar" role="group" aria-label="주문 상태 필터">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="filter-btn" data-filter="waiting" aria-pressed="false">입금 확인 대기</button>
+      <button type="button" class="filter-btn" data-filter="confirmed" aria-pressed="false">주문 최종 확정</button>
+      <button type="button" class="filter-btn" data-filter="needs_issue" aria-pressed="false">현금영수증 발급 필요</button>
+      <button type="button" class="filter-btn" data-filter="not_requested" aria-pressed="false">현금영수증 미발급</button>
+      <button type="button" class="filter-btn" data-filter="issued" aria-pressed="false">현금영수증 발급 완료</button>
+    </div>
+    <div id="admin-orders-list" class="admin-orders-list" style="margin-top:16px" aria-live="polite"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

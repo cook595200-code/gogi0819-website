@@ -4,39 +4,156 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="까치산역의 특수부위(뒷고기) 전문점 고기처럼0819. 메뉴와 가격, 원형 불판 이야기, 돈키의 소식과 찾아오시는 길을 만나보세요.">
-  <meta property="og:title" content="고기처럼0819 · 한 점에 담은 정성">
-  <meta property="og:description" content="고기 한 점에도 정성을 담는다. 메뉴와 가게 이야기를 천천히 만나보세요.">
+  <meta name="description" content="까치산역의 특수부위(뒷고기) 전문점 고기처럼0819. 공식 36개 전체 메뉴 포장 주문(단순 계좌이체·현금영수증 선택), 원형 불판 이야기, 돈키의 소식과 오시는 길을 만나보세요.">
+  <meta property="og:title" content="고기처럼0819 · 전체 메뉴 포장 주문">
+  <meta property="og:description" content="고기 한 점에도 정성을 담는다. 공식 36개 전체 메뉴를 간편하게 포장 주문하세요.">
   <meta property="og:type" content="website">
-  <title>고기처럼0819 · 한 점에 담은 정성</title>
+  <title>고기처럼0819 · 한 점에 담은 정성 (포장 주문)</title>
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#menu">메뉴로 바로 가기</a>
+<a class="skip" href="#menu">포장 메뉴로 바로 가기</a>
 <header class="header" id="top">
   <a class="brand" href="#top" aria-label="고기처럼0819 처음으로">고기처럼<span>0819</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" type="button">메뉴 열기 <span aria-hidden="true">☰</span></button>
   <nav id="nav" aria-label="주 메뉴">
-    <a href="#story">가게 이야기</a><a href="#menu">메뉴</a><a href="#letter">돈키의 소식</a><a href="#visit">오시는 길</a>
+    <a href="#menu">포장 주문</a>
+    <a href="#my-orders">내 주문 확인</a>
+    <a href="#story">가게 이야기</a>
+    <a href="#letter">돈키의 소식</a>
+    <a href="#visit">오시는 길</a>
   </nav>
-  <span class="header-note">까치산역, 고기와 사람 사이</span>
+  <button id="header-cart-btn" class="header-cart-btn" type="button" aria-label="포장 장바구니 열기">
+    포장 장바구니 <span id="header-cart-count" class="cart-pill-count">0</span>
+  </button>
 </header>
+
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span class="small-seal" aria-hidden="true">정성</span> 까치산역 · 특수부위(뒷고기)</p>
       <h1 id="hero-title">고기 한 점에도<br><em>정성을</em> 담는다.</h1>
-      <p class="hero-intro">좋은 한 끼가 생각나는 날,<br>고기처럼0819에서 만나요.</p>
-      <a class="ink-button" href="#menu">메뉴 살펴보기 <span aria-hidden="true">＋</span></a>
+      <p class="hero-intro">공식 메뉴 36종 전체 포장 주문이 가능해요.<br>원하는 메뉴를 담고 계좌이체로 편하게 주문해 보세요.</p>
+      <div class="hero-cta-row">
+        <a class="ink-button" href="#menu">전체 메뉴 포장 주문 <span aria-hidden="true">＋</span></a>
+        <a class="ghost-link-btn" href="#my-orders">내 주문 · 영수증 확인</a>
+      </div>
       <div class="hero-foot"><span class="fine-line"></span><span>고기지기 돈키의 작은 가게</span></div>
     </div>
     <figure class="hero-art hero-menu-board">
       <div class="photo-window"><button id="hero-zoom-open" class="hero-zoom-trigger" type="button" aria-label="고기처럼0819 공식 메뉴판 크게 보기"><img class="hero-photo" src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 (시골집 된장국 추가 2,000원 반영)" fetchpriority="high"></button></div>
       <figcaption><span>고기처럼0819 공식 메뉴판</span><button id="hero-zoom-btn" type="button">크게 보기 ＋</button></figcaption>
     </figure>
-    <div class="hero-bottom"><span>고기처럼0819</span><a href="#story">천천히, 가게 이야기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN STATION</span></div>
+    <div class="hero-bottom"><span>고기처럼0819</span><a href="#menu">전체 36개 메뉴 포장 주문하기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN STATION</span></div>
+  </section>
+
+  <section class="menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="section-wrap">
+      <div class="menu-heading">
+        <div>
+          <p class="section-kicker"><span class="red-mark"></span> 전체 36개 메뉴 포장 주문</p>
+          <h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2>
+        </div>
+        <p>메뉴를 누르면 상세 설명을 볼 수 있고,<br><strong>[포장 담기]</strong>로 원하는 만큼 바로 담을 수 있어요.</p>
+      </div>
+
+      <div class="takeout-notice-box" role="note" aria-label="포장 주문 안내">
+        <p><strong>포장 주문 안내 (단순 계좌이체 전용)</strong></p>
+        <ul>
+          <li>결제는 카드·복잡한 결제 없이 <strong>단순 계좌이체(현금 입금)</strong>로만 진행합니다.</li>
+          <li>주문서 작성 시 <strong>현금영수증 발급 신청 / 미발급</strong>을 선택할 수 있으며, 입금 확인 후 주문을 최종 확정합니다.</li>
+          <li><strong>맵달삼겹살 조리 포장</strong>은 반찬·수저·포장 포함 <strong>19,000원</strong>(약 30분 소요)이며, 나머지 35종은 공식 매장가 기준입니다.</li>
+          <li>주류 포함 포장 주문은 <strong>매장 픽업 시 성인 신분증 확인</strong>이 필수입니다. · 포장 접수: 12:00~14:00 / 15:30~22:30</li>
+        </ul>
+      </div>
+
+      <div class="menu-tools">
+        <div class="category-tabs" role="group" aria-label="메뉴 종류">
+          <button type="button" data-category="전체" aria-pressed="true">전체 (36)</button>
+          <button type="button" data-category="고기 단품" aria-pressed="false">고기 단품</button>
+          <button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button>
+          <button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button>
+          <button type="button" data-category="점심식사" aria-pressed="false">점심</button>
+          <button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button>
+        </div>
+        <div class="menu-search-group">
+          <a href="https://open.kakao.com/o/s4lbxv2i" class="kakao-inline-btn" target="_blank" rel="noopener noreferrer">궁금하면 카톡으로 물어보세요</a>
+          <label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+        </div>
+      </div>
+
+      <p id="menu-count" class="menu-count" aria-live="polite">전체 메뉴 · 36가지</p>
+      <div class="menu-grid" id="menu-grid"><article class="menu-card has-photo" data-id="meat_01"><button type="button" class="menu-detail-btn" data-item="meat_01" aria-label="꼬들살(덜미살) 15,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/ggodeul.jpg" alt="꼬들살(덜미살) 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>꼬들살(덜미살)</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="meat_01"><button type="button" class="btn-add-cart" data-add="meat_01" aria-label="꼬들살(덜미살) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="meat_01" hidden><button type="button" class="qty-btn" data-dec="meat_01" aria-label="꼬들살(덜미살) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_01" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_01" aria-label="꼬들살(덜미살) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="meat_02"><button type="button" class="menu-detail-btn" data-item="meat_02" aria-label="항정살 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/hangjeong.jpg" alt="항정살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>항정살</h3><small>180g · 100g당 8,889원</small></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="meat_02"><button type="button" class="btn-add-cart" data-add="meat_02" aria-label="항정살 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="meat_02" hidden><button type="button" class="qty-btn" data-dec="meat_02" aria-label="항정살 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_02" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_02" aria-label="항정살 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="meat_03"><button type="button" class="menu-detail-btn" data-item="meat_03" aria-label="양념뽈살 15,000원 자세히 보기"><div class="menu-card-content"><div><h3>양념뽈살</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="meat_03"><button type="button" class="btn-add-cart" data-add="meat_03" aria-label="양념뽈살 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="meat_03" hidden><button type="button" class="qty-btn" data-dec="meat_03" aria-label="양념뽈살 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_03" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_03" aria-label="양념뽈살 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="meat_04"><button type="button" class="menu-detail-btn" data-item="meat_04" aria-label="삼겹살 15,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/samgyeop.jpg" alt="삼겹살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>삼겹살</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="meat_04"><button type="button" class="btn-add-cart" data-add="meat_04" aria-label="삼겹살 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="meat_04" hidden><button type="button" class="qty-btn" data-dec="meat_04" aria-label="삼겹살 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_04" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_04" aria-label="삼겹살 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="meat_05"><button type="button" class="menu-detail-btn" data-item="meat_05" aria-label="양념갈비(멍석갈비) 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/galbi.jpg" alt="양념갈비(멍석갈비) 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>양념갈비(멍석갈비)</h3><small>300g · 100g당 5,333원</small></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="meat_05"><button type="button" class="btn-add-cart" data-add="meat_05" aria-label="양념갈비(멍석갈비) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="meat_05" hidden><button type="button" class="qty-btn" data-dec="meat_05" aria-label="양념갈비(멍석갈비) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_05" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_05" aria-label="양념갈비(멍석갈비) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="meat_06"><button type="button" class="menu-detail-btn" data-item="meat_06" aria-label="맵달삼겹살 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/mapdal.jpg" alt="맵달삼겹살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>맵달삼겹살</h3><small>180g · 100g당 8,889원</small><div class="menu-badges"><span class="menu-badge badge-takeout">조리 포장 19,000원</span></div></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="meat_06"><button type="button" class="btn-add-cart" data-add="meat_06" aria-label="맵달삼겹살 포장 장바구니 담기">조리 포장 담기 (19,000원)</button><div class="card-qty-ctrl" data-qty-ctrl="meat_06" hidden><button type="button" class="qty-btn" data-dec="meat_06" aria-label="맵달삼겹살 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="meat_06" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="meat_06" aria-label="맵달삼겹살 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="assorted_01"><button type="button" class="menu-detail-btn" data-item="assorted_01" aria-label="모듬구이 한판 33,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/assorted.jpg" alt="모듬구이 한판 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>모듬구이 한판</h3><small>480g · 2.5인분 · 100g당 6,875원</small></div><strong>33,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="assorted_01"><button type="button" class="btn-add-cart" data-add="assorted_01" aria-label="모듬구이 한판 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="assorted_01" hidden><button type="button" class="qty-btn" data-dec="assorted_01" aria-label="모듬구이 한판 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="assorted_01" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="assorted_01" aria-label="모듬구이 한판 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="assorted_02"><button type="button" class="menu-detail-btn" data-item="assorted_02" aria-label="모듬구이 중판 39,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 중판</h3><small>580g · 3.0인분 · 100g당 6,724원</small></div><strong>39,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="assorted_02"><button type="button" class="btn-add-cart" data-add="assorted_02" aria-label="모듬구이 중판 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="assorted_02" hidden><button type="button" class="qty-btn" data-dec="assorted_02" aria-label="모듬구이 중판 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="assorted_02" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="assorted_02" aria-label="모듬구이 중판 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="assorted_03"><button type="button" class="menu-detail-btn" data-item="assorted_03" aria-label="모듬구이 대판 45,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 대판</h3><small>700g · 3.5인분 · 100g당 6,429원</small></div><strong>45,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="assorted_03"><button type="button" class="btn-add-cart" data-add="assorted_03" aria-label="모듬구이 대판 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="assorted_03" hidden><button type="button" class="qty-btn" data-dec="assorted_03" aria-label="모듬구이 대판 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="assorted_03" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="assorted_03" aria-label="모듬구이 대판 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="assorted_04"><button type="button" class="menu-detail-btn" data-item="assorted_04" aria-label="모듬구이 왕판 53,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 왕판</h3><small>900g · 4.5인분 · 100g당 5,889원</small></div><strong>53,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="assorted_04"><button type="button" class="btn-add-cart" data-add="assorted_04" aria-label="모듬구이 왕판 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="assorted_04" hidden><button type="button" class="qty-btn" data-dec="assorted_04" aria-label="모듬구이 왕판 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="assorted_04" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="assorted_04" aria-label="모듬구이 왕판 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_01"><button type="button" class="menu-detail-btn" data-item="side_01" aria-label="볶음밥(불판 교체) 3,000원 자세히 보기"><div class="menu-card-content"><div><h3>볶음밥(불판 교체)</h3><small>추가 메뉴 및 식사류</small></div><strong>3,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_01"><button type="button" class="btn-add-cart" data-add="side_01" aria-label="볶음밥(불판 교체) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_01" hidden><button type="button" class="qty-btn" data-dec="side_01" aria-label="볶음밥(불판 교체) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_01" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_01" aria-label="볶음밥(불판 교체) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_02"><button type="button" class="menu-detail-btn" data-item="side_02" aria-label="샐러드 추가 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>샐러드 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_02"><button type="button" class="btn-add-cart" data-add="side_02" aria-label="샐러드 추가 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_02" hidden><button type="button" class="qty-btn" data-dec="side_02" aria-label="샐러드 추가 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_02" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_02" aria-label="샐러드 추가 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_03"><button type="button" class="menu-detail-btn" data-item="side_03" aria-label="시골집 된장국 추가 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>시골집 된장국 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_03"><button type="button" class="btn-add-cart" data-add="side_03" aria-label="시골집 된장국 추가 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_03" hidden><button type="button" class="qty-btn" data-dec="side_03" aria-label="시골집 된장국 추가 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_03" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_03" aria-label="시골집 된장국 추가 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card has-photo" data-id="side_04"><button type="button" class="menu-detail-btn" data-item="side_04" aria-label="계란찜 추가 2,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/egg.jpg" alt="계란찜 추가 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>계란찜 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button><div class="menu-card-order" data-order-wrap="side_04"><button type="button" class="btn-add-cart" data-add="side_04" aria-label="계란찜 추가 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_04" hidden><button type="button" class="qty-btn" data-dec="side_04" aria-label="계란찜 추가 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_04" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_04" aria-label="계란찜 추가 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_05"><button type="button" class="menu-detail-btn" data-item="side_05" aria-label="묵사발 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>묵사발</h3><small>추가 메뉴 및 식사류</small></div><strong>5,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_05"><button type="button" class="btn-add-cart" data-add="side_05" aria-label="묵사발 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_05" hidden><button type="button" class="qty-btn" data-dec="side_05" aria-label="묵사발 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_05" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_05" aria-label="묵사발 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_06"><button type="button" class="menu-detail-btn" data-item="side_06" aria-label="공기밥 1,500원 자세히 보기"><div class="menu-card-content"><div><h3>공기밥</h3><small>추가 메뉴 및 식사류</small></div><strong>1,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_06"><button type="button" class="btn-add-cart" data-add="side_06" aria-label="공기밥 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_06" hidden><button type="button" class="qty-btn" data-dec="side_06" aria-label="공기밥 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_06" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_06" aria-label="공기밥 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_07"><button type="button" class="menu-detail-btn" data-item="side_07" aria-label="즉석라면(셀프) 4,000원 자세히 보기"><div class="menu-card-content"><div><h3>즉석라면(셀프)</h3><small>추가 메뉴 및 식사류</small></div><strong>4,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_07"><button type="button" class="btn-add-cart" data-add="side_07" aria-label="즉석라면(셀프) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_07" hidden><button type="button" class="qty-btn" data-dec="side_07" aria-label="즉석라면(셀프) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_07" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_07" aria-label="즉석라면(셀프) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_08"><button type="button" class="menu-detail-btn" data-item="side_08" aria-label="열무국수 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>열무국수</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_08"><button type="button" class="btn-add-cart" data-add="side_08" aria-label="열무국수 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_08" hidden><button type="button" class="qty-btn" data-dec="side_08" aria-label="열무국수 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_08" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_08" aria-label="열무국수 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_09"><button type="button" class="menu-detail-btn" data-item="side_09" aria-label="물냉면 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>물냉면</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_09"><button type="button" class="btn-add-cart" data-add="side_09" aria-label="물냉면 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_09" hidden><button type="button" class="qty-btn" data-dec="side_09" aria-label="물냉면 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_09" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_09" aria-label="물냉면 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="side_10"><button type="button" class="menu-detail-btn" data-item="side_10" aria-label="비빔냉면 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>비빔냉면</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="side_10"><button type="button" class="btn-add-cart" data-add="side_10" aria-label="비빔냉면 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="side_10" hidden><button type="button" class="qty-btn" data-dec="side_10" aria-label="비빔냉면 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="side_10" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="side_10" aria-label="비빔냉면 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="lunch_01"><button type="button" class="menu-detail-btn" data-item="lunch_01" aria-label="제육 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>제육</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="lunch_01"><button type="button" class="btn-add-cart" data-add="lunch_01" aria-label="제육 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="lunch_01" hidden><button type="button" class="qty-btn" data-dec="lunch_01" aria-label="제육 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="lunch_01" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="lunch_01" aria-label="제육 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="lunch_02"><button type="button" class="menu-detail-btn" data-item="lunch_02" aria-label="김치찌개 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>김치찌개</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="lunch_02"><button type="button" class="btn-add-cart" data-add="lunch_02" aria-label="김치찌개 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="lunch_02" hidden><button type="button" class="qty-btn" data-dec="lunch_02" aria-label="김치찌개 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="lunch_02" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="lunch_02" aria-label="김치찌개 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="lunch_03"><button type="button" class="menu-detail-btn" data-item="lunch_03" aria-label="열무국수/냉면 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>열무국수/냉면</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="lunch_03"><button type="button" class="btn-add-cart" data-add="lunch_03" aria-label="열무국수/냉면 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="lunch_03" hidden><button type="button" class="qty-btn" data-dec="lunch_03" aria-label="열무국수/냉면 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="lunch_03" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="lunch_03" aria-label="열무국수/냉면 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_01"><button type="button" class="menu-detail-btn" data-item="drink_01" aria-label="산토리 하이볼 11,000원 자세히 보기"><div class="menu-card-content"><div><h3>산토리 하이볼</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>11,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_01"><button type="button" class="btn-add-cart" data-add="drink_01" aria-label="산토리 하이볼 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_01" hidden><button type="button" class="qty-btn" data-dec="drink_01" aria-label="산토리 하이볼 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_01" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_01" aria-label="산토리 하이볼 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_02"><button type="button" class="menu-detail-btn" data-item="drink_02" aria-label="하이볼 샷 추가 4,000원 자세히 보기"><div class="menu-card-content"><div><h3>하이볼 샷 추가</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>4,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_02"><button type="button" class="btn-add-cart" data-add="drink_02" aria-label="하이볼 샷 추가 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_02" hidden><button type="button" class="qty-btn" data-dec="drink_02" aria-label="하이볼 샷 추가 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_02" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_02" aria-label="하이볼 샷 추가 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_03"><button type="button" class="menu-detail-btn" data-item="drink_03" aria-label="토닉워터 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>토닉워터</h3><small>주류 및 음료</small></div><strong>2,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_03"><button type="button" class="btn-add-cart" data-add="drink_03" aria-label="토닉워터 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_03" hidden><button type="button" class="qty-btn" data-dec="drink_03" aria-label="토닉워터 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_03" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_03" aria-label="토닉워터 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_04"><button type="button" class="menu-detail-btn" data-item="drink_04" aria-label="셀프 레드락 생맥주 소(280cc) 3,000원 자세히 보기"><div class="menu-card-content"><div><h3>셀프 레드락 생맥주 소(280cc)</h3><small>280cc</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>3,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_04"><button type="button" class="btn-add-cart" data-add="drink_04" aria-label="셀프 레드락 생맥주 소(280cc) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_04" hidden><button type="button" class="qty-btn" data-dec="drink_04" aria-label="셀프 레드락 생맥주 소(280cc) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_04" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_04" aria-label="셀프 레드락 생맥주 소(280cc) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_05"><button type="button" class="menu-detail-btn" data-item="drink_05" aria-label="셀프 레드락 생맥주 대(450cc) 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>셀프 레드락 생맥주 대(450cc)</h3><small>450cc</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>5,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_05"><button type="button" class="btn-add-cart" data-add="drink_05" aria-label="셀프 레드락 생맥주 대(450cc) 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_05" hidden><button type="button" class="qty-btn" data-dec="drink_05" aria-label="셀프 레드락 생맥주 대(450cc) 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_05" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_05" aria-label="셀프 레드락 생맥주 대(450cc) 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_06"><button type="button" class="menu-detail-btn" data-item="drink_06" aria-label="맥주 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>맥주</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>5,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_06"><button type="button" class="btn-add-cart" data-add="drink_06" aria-label="맥주 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_06" hidden><button type="button" class="qty-btn" data-dec="drink_06" aria-label="맥주 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_06" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_06" aria-label="맥주 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_07"><button type="button" class="menu-detail-btn" data-item="drink_07" aria-label="소주 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>소주</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>5,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_07"><button type="button" class="btn-add-cart" data-add="drink_07" aria-label="소주 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_07" hidden><button type="button" class="qty-btn" data-dec="drink_07" aria-label="소주 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_07" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_07" aria-label="소주 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_08"><button type="button" class="menu-detail-btn" data-item="drink_08" aria-label="청하 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>청하</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>6,000<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_08"><button type="button" class="btn-add-cart" data-add="drink_08" aria-label="청하 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_08" hidden><button type="button" class="qty-btn" data-dec="drink_08" aria-label="청하 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_08" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_08" aria-label="청하 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_09"><button type="button" class="menu-detail-btn" data-item="drink_09" aria-label="국순당 생막걸리 4,500원 자세히 보기"><div class="menu-card-content"><div><h3>국순당 생막걸리</h3><small>주류 및 음료</small><div class="menu-badges"><span class="menu-badge badge-adult">주류 · 픽업 시 신분증 확인</span></div></div><strong>4,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_09"><button type="button" class="btn-add-cart" data-add="drink_09" aria-label="국순당 생막걸리 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_09" hidden><button type="button" class="qty-btn" data-dec="drink_09" aria-label="국순당 생막걸리 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_09" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_09" aria-label="국순당 생막걸리 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_10"><button type="button" class="menu-detail-btn" data-item="drink_10" aria-label="코카콜라 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>코카콜라</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_10"><button type="button" class="btn-add-cart" data-add="drink_10" aria-label="코카콜라 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_10" hidden><button type="button" class="qty-btn" data-dec="drink_10" aria-label="코카콜라 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_10" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_10" aria-label="코카콜라 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_11"><button type="button" class="menu-detail-btn" data-item="drink_11" aria-label="제로콜라 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>제로콜라</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_11"><button type="button" class="btn-add-cart" data-add="drink_11" aria-label="제로콜라 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_11" hidden><button type="button" class="qty-btn" data-dec="drink_11" aria-label="제로콜라 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_11" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_11" aria-label="제로콜라 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_12"><button type="button" class="menu-detail-btn" data-item="drink_12" aria-label="환타 파인애플 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>환타 파인애플</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_12"><button type="button" class="btn-add-cart" data-add="drink_12" aria-label="환타 파인애플 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_12" hidden><button type="button" class="qty-btn" data-dec="drink_12" aria-label="환타 파인애플 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_12" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_12" aria-label="환타 파인애플 수량 1개 늘리기">＋</button></div></div></article>
+<article class="menu-card" data-id="drink_13"><button type="button" class="menu-detail-btn" data-item="drink_13" aria-label="환타 오렌지 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>환타 오렌지</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button><div class="menu-card-order" data-order-wrap="drink_13"><button type="button" class="btn-add-cart" data-add="drink_13" aria-label="환타 오렌지 포장 장바구니 담기">포장 담기 ＋</button><div class="card-qty-ctrl" data-qty-ctrl="drink_13" hidden><button type="button" class="qty-btn" data-dec="drink_13" aria-label="환타 오렌지 수량 1개 줄이기">−</button><span class="qty-num" data-qty-val="drink_13" aria-live="polite">0</span><button type="button" class="qty-btn" data-inc="drink_13" aria-label="환타 오렌지 수량 1개 늘리기">＋</button></div></div></article></div>
+      <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
+      <div class="menu-bottom">
+        <p>모듬구이에는 꼬들살 · 항정살 · 양념뽈살 · 삼겹살이 함께합니다.</p>
+        <p>금액 단위 원 · 고기 중량 g · 모든 메뉴를 개별 선택해 포장 장바구니에 담을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="orders-section" id="my-orders" aria-labelledby="my-orders-title">
+    <div class="section-wrap">
+      <div class="orders-head">
+        <div>
+          <p class="section-kicker"><span class="red-mark"></span> 주문 및 현금영수증 상태 확인</p>
+          <h2 id="my-orders-title">내 포장 주문 <em>확인.</em></h2>
+        </div>
+        <p>입금 확인 후 주문이 최종 확정되며,<br><strong>영수증 처리 상태</strong>와 <strong>현금영수증 미발급 상태</strong>를 한눈에 확인할 수 있어요.</p>
+      </div>
+
+      <div id="my-orders-list" class="orders-list" aria-live="polite"></div>
+
+      <div class="confirm-sync-box">
+        <details>
+          <summary>사장님께 받은 주문 확정 코드 반영하기 (선택)</summary>
+          <p class="sync-help">카톡으로 받은 <code>[GOGI-CONFIRM-CODE:...]</code> 문구를 붙여 넣으면 이 화면의 주문 확정·영수증 상태가 바로 반영됩니다.</p>
+          <div class="sync-input-row">
+            <label for="confirm-code-input" class="sr-only">주문 확정 코드 입력</label>
+            <input id="confirm-code-input" type="text" placeholder="[GOGI-CONFIRM-CODE:...] 문구를 붙여 넣으세요">
+            <button id="apply-confirm-code-btn" type="button" class="btn-secondary">상태 반영</button>
+          </div>
+          <p id="confirm-code-msg" class="inline-feedback" aria-live="polite"></p>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section class="story section-wrap" id="story" aria-labelledby="story-title">
@@ -48,60 +165,222 @@
     <div class="landscape" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 130 Q90 110 150 118 T310 98 Q370 85 440 110 T600 94 Q670 75 710 93 T840 82 Q940 110 1010 91 T1200 100 L1200 150 L0 150Z" fill="#dddcd2"/><path d="M0 144 Q100 135 200 142 T440 123 Q500 115 575 132 T760 121 Q830 100 890 120 T1200 116 L1200 150 L0 150Z" fill="#c8cec3" opacity=".6"/></svg></div>
   </section>
 
-  <section class="menu-section" id="menu" aria-labelledby="menu-title">
-    <div class="section-wrap">
-      <div class="menu-heading"><div><p class="section-kicker"><span class="red-mark"></span> 메뉴를 만나다</p><h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2></div><p>이름을 누르면 자세히 볼 수 있어요. <br>가격과 중량을 함께 살펴보세요.</p></div>
-      <div class="menu-tools"><div class="category-tabs" role="group" aria-label="메뉴 종류"><button type="button" data-category="고기 단품" aria-pressed="true">고기 단품</button><button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button><button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button><button type="button" data-category="점심식사" aria-pressed="false">점심</button><button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button><button type="button" data-category="전체" aria-pressed="false">전체</button></div><div class="menu-search-group"><a href="https://open.kakao.com/o/s4lbxv2i" class="kakao-inline-btn" target="_blank" rel="noopener noreferrer">궁금하면 카톡으로 물어보세요</a><label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label></div></div>
-      <p id="menu-count" class="menu-count" aria-live="polite">전체 36개 메뉴</p>
-      <div class="menu-grid" id="menu-grid"><article class="menu-card has-photo" data-id="meat_01"><button type="button" data-item="meat_01" aria-label="꼬들살(덜미살) 15,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/ggodeul.jpg" alt="꼬들살(덜미살) 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>꼬들살(덜미살)</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card has-photo" data-id="meat_02"><button type="button" data-item="meat_02" aria-label="항정살 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/hangjeong.jpg" alt="항정살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>항정살</h3><small>180g · 100g당 8,889원</small></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card" data-id="meat_03"><button type="button" data-item="meat_03" aria-label="양념뽈살 15,000원 자세히 보기"><div class="menu-card-content"><div><h3>양념뽈살</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div></button></article>
-<article class="menu-card has-photo" data-id="meat_04"><button type="button" data-item="meat_04" aria-label="삼겹살 15,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/samgyeop.jpg" alt="삼겹살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>삼겹살</h3><small>180g · 100g당 8,333원</small></div><strong>15,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card has-photo" data-id="meat_05"><button type="button" data-item="meat_05" aria-label="양념갈비(멍석갈비) 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/galbi.jpg" alt="양념갈비(멍석갈비) 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>양념갈비(멍석갈비)</h3><small>300g · 100g당 5,333원</small></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card has-photo" data-id="meat_06"><button type="button" data-item="meat_06" aria-label="맵달삼겹살 16,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/mapdal.jpg" alt="맵달삼겹살 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>맵달삼겹살</h3><small>180g · 100g당 8,889원</small></div><strong>16,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card has-photo" data-id="assorted_01"><button type="button" data-item="assorted_01" aria-label="모듬구이 한판 33,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/assorted.jpg" alt="모듬구이 한판 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>모듬구이 한판</h3><small>480g · 2.5인분 · 100g당 6,875원</small></div><strong>33,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card" data-id="assorted_02"><button type="button" data-item="assorted_02" aria-label="모듬구이 중판 39,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 중판</h3><small>580g · 3.0인분 · 100g당 6,724원</small></div><strong>39,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="assorted_03"><button type="button" data-item="assorted_03" aria-label="모듬구이 대판 45,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 대판</h3><small>700g · 3.5인분 · 100g당 6,429원</small></div><strong>45,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="assorted_04"><button type="button" data-item="assorted_04" aria-label="모듬구이 왕판 53,000원 자세히 보기"><div class="menu-card-content"><div><h3>모듬구이 왕판</h3><small>900g · 4.5인분 · 100g당 5,889원</small></div><strong>53,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_01"><button type="button" data-item="side_01" aria-label="볶음밥(불판 교체) 3,000원 자세히 보기"><div class="menu-card-content"><div><h3>볶음밥(불판 교체)</h3><small>추가 메뉴 및 식사류</small></div><strong>3,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_02"><button type="button" data-item="side_02" aria-label="샐러드 추가 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>샐러드 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_03"><button type="button" data-item="side_03" aria-label="시골집 된장국 추가 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>시골집 된장국 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div></button></article>
-<article class="menu-card has-photo" data-id="side_04"><button type="button" data-item="side_04" aria-label="계란찜 추가 2,000원 자세히 보기"><span class="menu-card-visual"><img src="assets/egg.jpg" alt="계란찜 추가 메뉴 사진" loading="lazy" width="180" height="150"></span><div class="menu-card-content"><div><h3>계란찜 추가</h3><small>추가 메뉴 및 식사류</small></div><strong>2,000<span>원</span></strong></div><span class="photo-caption">실물과 다를 수 있습니다</span></button></article>
-<article class="menu-card" data-id="side_05"><button type="button" data-item="side_05" aria-label="묵사발 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>묵사발</h3><small>추가 메뉴 및 식사류</small></div><strong>5,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_06"><button type="button" data-item="side_06" aria-label="공기밥 1,500원 자세히 보기"><div class="menu-card-content"><div><h3>공기밥</h3><small>추가 메뉴 및 식사류</small></div><strong>1,500<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_07"><button type="button" data-item="side_07" aria-label="즉석라면(셀프) 4,000원 자세히 보기"><div class="menu-card-content"><div><h3>즉석라면(셀프)</h3><small>추가 메뉴 및 식사류</small></div><strong>4,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_08"><button type="button" data-item="side_08" aria-label="열무국수 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>열무국수</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_09"><button type="button" data-item="side_09" aria-label="물냉면 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>물냉면</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="side_10"><button type="button" data-item="side_10" aria-label="비빔냉면 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>비빔냉면</h3><small>추가 메뉴 및 식사류</small></div><strong>6,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="lunch_01"><button type="button" data-item="lunch_01" aria-label="제육 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>제육</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="lunch_02"><button type="button" data-item="lunch_02" aria-label="김치찌개 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>김치찌개</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="lunch_03"><button type="button" data-item="lunch_03" aria-label="열무국수/냉면 10,000원 자세히 보기"><div class="menu-card-content"><div><h3>열무국수/냉면</h3><small>점심식사</small></div><strong>10,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_01"><button type="button" data-item="drink_01" aria-label="산토리 하이볼 11,000원 자세히 보기"><div class="menu-card-content"><div><h3>산토리 하이볼</h3><small>주류 및 음료</small></div><strong>11,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_02"><button type="button" data-item="drink_02" aria-label="하이볼 샷 추가 4,000원 자세히 보기"><div class="menu-card-content"><div><h3>하이볼 샷 추가</h3><small>주류 및 음료</small></div><strong>4,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_03"><button type="button" data-item="drink_03" aria-label="토닉워터 2,000원 자세히 보기"><div class="menu-card-content"><div><h3>토닉워터</h3><small>주류 및 음료</small></div><strong>2,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_04"><button type="button" data-item="drink_04" aria-label="셀프 레드락 생맥주 소(280cc) 3,000원 자세히 보기"><div class="menu-card-content"><div><h3>셀프 레드락 생맥주 소(280cc)</h3><small>280cc</small></div><strong>3,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_05"><button type="button" data-item="drink_05" aria-label="셀프 레드락 생맥주 대(450cc) 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>셀프 레드락 생맥주 대(450cc)</h3><small>450cc</small></div><strong>5,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_06"><button type="button" data-item="drink_06" aria-label="맥주 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>맥주</h3><small>주류 및 음료</small></div><strong>5,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_07"><button type="button" data-item="drink_07" aria-label="소주 5,000원 자세히 보기"><div class="menu-card-content"><div><h3>소주</h3><small>주류 및 음료</small></div><strong>5,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_08"><button type="button" data-item="drink_08" aria-label="청하 6,000원 자세히 보기"><div class="menu-card-content"><div><h3>청하</h3><small>주류 및 음료</small></div><strong>6,000<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_09"><button type="button" data-item="drink_09" aria-label="국순당 생막걸리 4,500원 자세히 보기"><div class="menu-card-content"><div><h3>국순당 생막걸리</h3><small>주류 및 음료</small></div><strong>4,500<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_10"><button type="button" data-item="drink_10" aria-label="코카콜라 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>코카콜라</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_11"><button type="button" data-item="drink_11" aria-label="제로콜라 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>제로콜라</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_12"><button type="button" data-item="drink_12" aria-label="환타 파인애플 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>환타 파인애플</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button></article>
-<article class="menu-card" data-id="drink_13"><button type="button" data-item="drink_13" aria-label="환타 오렌지 2,500원 자세히 보기"><div class="menu-card-content"><div><h3>환타 오렌지</h3><small>주류 및 음료</small></div><strong>2,500<span>원</span></strong></div></button></article></div>
-      <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
-      <div class="menu-bottom"><p>모듬구이에는 꼬들살 · 항정살 · 양념뽈살 · 삼겹살이 함께합니다.</p><p>금액 단위 원 · 고기 중량 g · 메뉴를 선택하면 상세 정보를 볼 수 있어요.</p></div>
-    </div>
-  </section>
-
   <section class="grill section-wrap" aria-labelledby="grill-title"><div class="grill-copy"><p class="section-kicker"><span class="red-mark"></span> 불판 위의 작은 이야기</p><h2 id="grill-title">고기는 굽고,<br>된장국은 <em>따뜻하게.</em></h2><p>고기 드시다가 된장국 한 숟갈, 좋잖아요.<br>반합은 불판 오른쪽 자리에 끼워 두세요.<br>고기 굽는 쪽과 불을 따로 조절할 수 있어요.</p><p>옆에서는 김치와 콩나물도 함께 구워 보세요.<br>처음 오셨다면 돈키에게 편하게 물어봐 주세요.</p></div><div class="grill-note"><div class="note-seal" aria-hidden="true">온기</div><p>한 상을<br>천천히<br>즐기는 시간.</p><span>고기처럼0819의 식탁에서</span></div></section>
 
   <section class="letter-section" id="letter" aria-labelledby="letter-title"><div class="section-wrap letter-layout"><div><p class="section-kicker"><span class="red-mark"></span> 가게 소식 · 11</p><h2 id="letter-title">돈키가 보내는<br><em>짧은 편지.</em></h2></div><article class="letter-paper"><span class="letter-label">이웃님들께</span><h3>고기 드시다가,<br>된장국 한 숟갈.</h3><p>이웃님들, 돈키입니다.</p><p>고기 굽는 동안 된장국도 따뜻하게 드시면 좋겠어서,<br class="desktop-br"> 반합을 불판 옆에 둘 수 있게 준비했어요.</p><p>오늘 저녁, 편하게 들러주세요.<br>반갑게 맞겠습니다.</p><p class="letter-sign">고기지기 돈키 드림</p><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">가게 이야기 더 읽기 <span aria-hidden="true">＋</span></a></article></div></section>
 
-  <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
+  <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 화곡동 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>매일 12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>포장 접수</dt><dd>12:00 – 14:00 / 15:30 – 22:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
 </main>
-<footer><a class="brand" href="#top">고기처럼<span>0819</span></a><p>한 점에 담은 정성, 함께하는 한 끼.</p><span>© 고기처럼0819</span><a class="back-top" href="#top" aria-label="맨 위로">↑</a></footer>
-<dialog id="menu-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button><div id="detail-image"></div><p id="detail-category" class="section-kicker"></p><h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-price" class="detail-price"></p><p id="detail-description"></p><p id="detail-extra" class="detail-extra" hidden></p><div class="detail-actions"><div class="monki-qr-box"><img src="assets/monki_qr.png" width="110" height="110" alt="먼키(MONKI) 가입용 QR코드" loading="lazy"><p>휴대폰 카메라로 스캔해 먼키에 가입해 보세요</p></div></div></div></dialog>
-<dialog id="menu-board-dialog" class="board-dialog" aria-labelledby="board-dialog-title"><div class="board-dialog-inner"><div class="board-dialog-bar"><h2 id="board-dialog-title">고기처럼0819 공식 메뉴판</h2><button id="board-dialog-close" class="dialog-close" type="button" aria-label="메뉴판 크게 보기 닫기">×</button></div><img src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 크게 보기"></div></dialog>
-<script type="application/json" id="menu-data">{"brand": "고기처럼0819", "items": [{"id": "meat_01", "category": "고기 단품", "name_ko": "꼬들살(덜미살)", "price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333, "photo": "assets/ggodeul.jpg"}, {"id": "meat_02", "category": "고기 단품", "name_ko": "항정살", "price_krw": 16000, "weight_g": 180, "price_per_100g_krw": 8889, "photo": "assets/hangjeong.jpg"}, {"id": "meat_03", "category": "고기 단품", "name_ko": "양념뽈살", "price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333}, {"id": "meat_04", "category": "고기 단품", "name_ko": "삼겹살", "price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333, "photo": "assets/samgyeop.jpg"}, {"id": "meat_05", "category": "고기 단품", "name_ko": "양념갈비(멍석갈비)", "price_krw": 16000, "weight_g": 300, "price_per_100g_krw": 5333, "photo": "assets/galbi.jpg"}, {"id": "meat_06", "category": "고기 단품", "name_ko": "맵달삼겹살", "price_krw": 16000, "weight_g": 180, "price_per_100g_krw": 8889, "photo": "assets/mapdal.jpg"}, {"id": "assorted_01", "category": "모듬구이", "name_ko": "모듬구이 한판", "price_krw": 33000, "weight_g": 480, "price_per_100g_krw": 6875, "servings": 2.5, "photo": "assets/assorted.jpg"}, {"id": "assorted_02", "category": "모듬구이", "name_ko": "모듬구이 중판", "price_krw": 39000, "weight_g": 580, "price_per_100g_krw": 6724, "servings": 3.0}, {"id": "assorted_03", "category": "모듬구이", "name_ko": "모듬구이 대판", "price_krw": 45000, "weight_g": 700, "price_per_100g_krw": 6429, "servings": 3.5}, {"id": "assorted_04", "category": "모듬구이", "name_ko": "모듬구이 왕판", "price_krw": 53000, "weight_g": 900, "price_per_100g_krw": 5889, "servings": 4.5}, {"id": "side_01", "category": "추가 메뉴 및 식사류", "name_ko": "볶음밥(불판 교체)", "price_krw": 3000}, {"id": "side_02", "category": "추가 메뉴 및 식사류", "name_ko": "샐러드 추가", "price_krw": 2000}, {"id": "side_03", "category": "추가 메뉴 및 식사류", "name_ko": "시골집 된장국 추가", "price_krw": 2000}, {"id": "side_04", "category": "추가 메뉴 및 식사류", "name_ko": "계란찜 추가", "price_krw": 2000, "photo": "assets/egg.jpg"}, {"id": "side_05", "category": "추가 메뉴 및 식사류", "name_ko": "묵사발", "price_krw": 5000}, {"id": "side_06", "category": "추가 메뉴 및 식사류", "name_ko": "공기밥", "price_krw": 1500}, {"id": "side_07", "category": "추가 메뉴 및 식사류", "name_ko": "즉석라면(셀프)", "price_krw": 4000}, {"id": "side_08", "category": "추가 메뉴 및 식사류", "name_ko": "열무국수", "price_krw": 6000}, {"id": "side_09", "category": "추가 메뉴 및 식사류", "name_ko": "물냉면", "price_krw": 6000}, {"id": "side_10", "category": "추가 메뉴 및 식사류", "name_ko": "비빔냉면", "price_krw": 6000}, {"id": "lunch_01", "category": "점심식사", "name_ko": "제육", "price_krw": 10000}, {"id": "lunch_02", "category": "점심식사", "name_ko": "김치찌개", "price_krw": 10000}, {"id": "lunch_03", "category": "점심식사", "name_ko": "열무국수/냉면", "price_krw": 10000}, {"id": "drink_01", "category": "주류 및 음료", "name_ko": "산토리 하이볼", "price_krw": 11000}, {"id": "drink_02", "category": "주류 및 음료", "name_ko": "하이볼 샷 추가", "price_krw": 4000}, {"id": "drink_03", "category": "주류 및 음료", "name_ko": "토닉워터", "price_krw": 2000}, {"id": "drink_04", "category": "주류 및 음료", "name_ko": "셀프 레드락 생맥주 소(280cc)", "price_krw": 3000, "volume_cc": 280}, {"id": "drink_05", "category": "주류 및 음료", "name_ko": "셀프 레드락 생맥주 대(450cc)", "price_krw": 5000, "volume_cc": 450}, {"id": "drink_06", "category": "주류 및 음료", "name_ko": "맥주", "price_krw": 5000}, {"id": "drink_07", "category": "주류 및 음료", "name_ko": "소주", "price_krw": 5000}, {"id": "drink_08", "category": "주류 및 음료", "name_ko": "청하", "price_krw": 6000}, {"id": "drink_09", "category": "주류 및 음료", "name_ko": "국순당 생막걸리", "price_krw": 4500}, {"id": "drink_10", "category": "주류 및 음료", "name_ko": "코카콜라", "price_krw": 2500}, {"id": "drink_11", "category": "주류 및 음료", "name_ko": "제로콜라", "price_krw": 2500}, {"id": "drink_12", "category": "주류 및 음료", "name_ko": "환타 파인애플", "price_krw": 2500}, {"id": "drink_13", "category": "주류 및 음료", "name_ko": "환타 오렌지", "price_krw": 2500}], "assorted_composition": ["꼬들살", "항정살", "양념뽈살", "삼겹살"], "base_table_setting": ["샐러드 또는 묵사발", "계란찜", "된장찌개"]}</script>
-</body></html>
+
+<footer>
+  <a class="brand" href="#top">고기처럼<span>0819</span></a>
+  <p>한 점에 담은 정성, 함께하는 한 끼.</p>
+  <a class="admin-footer-link" href="admin.html">사장님 주문관리</a>
+  <span>© 고기처럼0819</span>
+  <a class="back-top" href="#top" aria-label="맨 위로">↑</a>
+</footer>
+
+<!-- Sticky Floating Cart Bar -->
+<div id="cart-bar" class="cart-bar" hidden>
+  <div class="cart-bar-inner">
+    <div class="cart-bar-summary">
+      <span class="cart-bar-badge" id="cart-bar-count">0개</span>
+      <strong id="cart-bar-total">0원</strong>
+    </div>
+    <button id="cart-bar-open" type="button" class="cart-bar-btn">장바구니 보기 · 포장 주문하기</button>
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Menu Detail Modal -->
+<dialog id="menu-dialog" aria-labelledby="detail-title">
+  <div class="dialog-inner">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button>
+    <div id="detail-image"></div>
+    <p id="detail-category" class="section-kicker"></p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta" class="detail-meta"></p>
+    <p id="detail-price" class="detail-price"></p>
+    <p id="detail-description"></p>
+    <p id="detail-extra" class="detail-extra" hidden></p>
+    <div class="detail-order-action">
+      <button id="detail-add-cart" type="button" class="btn-primary-full">이 메뉴 포장 장바구니 담기</button>
+    </div>
+    <div class="detail-actions">
+      <div class="monki-qr-box">
+        <img src="assets/monki_qr.png" width="110" height="110" alt="먼키(MONKI) 가입용 QR코드" loading="lazy">
+        <p>휴대폰 카메라로 스캔해 먼키에 가입해 보세요</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Menu Board Zoom Modal -->
+<dialog id="menu-board-dialog" class="board-dialog" aria-labelledby="board-dialog-title">
+  <div class="board-dialog-inner">
+    <div class="board-dialog-bar">
+      <h2 id="board-dialog-title">고기처럼0819 공식 메뉴판</h2>
+      <button id="board-dialog-close" class="dialog-close" type="button" aria-label="메뉴판 크게 보기 닫기">×</button>
+    </div>
+    <img src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 크게 보기">
+  </div>
+</dialog>
+
+<!-- Cart Modal -->
+<dialog id="cart-dialog" class="order-dialog" aria-labelledby="cart-dialog-title">
+  <div class="order-dialog-inner">
+    <div class="order-dialog-bar">
+      <h2 id="cart-dialog-title">포장 장바구니</h2>
+      <button id="cart-dialog-close" class="dialog-close" type="button" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="order-dialog-body">
+      <div id="cart-items-list" class="cart-items-list"></div>
+      <div id="cart-alcohol-warn" class="warn-banner" hidden>
+        주류 메뉴가 포함되어 있습니다. <strong>매장 픽업 시 성인 신분증 확인</strong>이 필요합니다.
+      </div>
+      <div class="cart-totals-box" id="cart-totals-box">
+        <div class="cart-total-row"><span>결제 방식</span><strong>단순 계좌이체 (현금 입금 전용)</strong></div>
+        <div class="cart-total-row"><span>총 선택 수량</span><strong id="cart-total-qty">0개</strong></div>
+        <div class="cart-total-row grand"><span>총 입금 예정 금액</span><strong id="cart-total-amount">0원</strong></div>
+      </div>
+    </div>
+    <div class="order-dialog-foot">
+      <button id="cart-clear-btn" type="button" class="btn-outline">장바구니 비우기</button>
+      <button id="cart-checkout-btn" type="button" class="btn-primary">포장 주문서 작성하기 →</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Checkout & Bank Transfer Modal -->
+<dialog id="checkout-dialog" class="order-dialog" aria-labelledby="checkout-dialog-title">
+  <div class="order-dialog-inner">
+    <div class="order-dialog-bar">
+      <h2 id="checkout-dialog-title">포장 주문서 작성</h2>
+      <button id="checkout-dialog-close" class="dialog-close" type="button" aria-label="주문서 닫기">×</button>
+    </div>
+
+    <!-- Step 1: Form -->
+    <form id="checkout-form" class="order-dialog-body" novalidate>
+      <div class="checkout-summary" id="checkout-summary"></div>
+
+      <div class="form-group">
+        <label for="order-customer-name">주문자 성함 (필수)</label>
+        <input id="order-customer-name" name="customerName" type="text" required placeholder="예: 홍길동" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="order-depositor-name">입금자명 (주문자 성함과 다를 때만 입력)</label>
+        <input id="order-depositor-name" name="depositorName" type="text" placeholder="비워 두시면 주문자 성함과 동일하게 접수됩니다">
+      </div>
+
+      <div class="form-group">
+        <label for="order-phone">연락처 휴대폰 번호 (필수)</label>
+        <input id="order-phone" name="phone" type="tel" required placeholder="예: 010-1234-5678" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="order-pickup-time">포장 수령 희망 시간 (필수)</label>
+        <select id="order-pickup-time" name="pickupTime">
+          <option value="30분 후 수령">약 30분 후 수령</option>
+          <option value="45분 후 수령">약 45분 후 수령</option>
+          <option value="1시간 후 수령">약 1시간 후 수령</option>
+          <option value="직접 입력">직접 시간 입력</option>
+        </select>
+        <input id="order-pickup-custom" type="text" class="mt-8" placeholder="예: 오늘 저녁 7시 30분" hidden>
+        <p class="field-hint">포장 접수 시간: 12:00~14:00 / 15:30~22:30 (휴게시간 14:30~15:30)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="order-memo">요청사항 (선택)</label>
+        <input id="order-memo" name="memo" type="text" placeholder="예: 수저 2개 챙겨주세요, 덜 맵게 부탁드려요">
+      </div>
+
+      <fieldset class="receipt-fieldset">
+        <legend>현금영수증 발급 신청 여부 (필수 선택)</legend>
+        <div class="receipt-radio-grid">
+          <label class="receipt-option">
+            <input type="radio" name="cashReceipt" value="not_requested" checked>
+            <span>
+              <strong>현금영수증 미발급</strong>
+              <small>현금 입금만 진행 (번호 입력 없음)</small>
+            </span>
+          </label>
+          <label class="receipt-option">
+            <input type="radio" name="cashReceipt" value="requested">
+            <span>
+              <strong>현금영수증 발급 신청</strong>
+              <small>입금 확인 완료 후 1회 발급 처리</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="receipt-details-box" class="receipt-details-box" hidden>
+          <div class="receipt-type-row">
+            <label><input type="radio" name="receiptType" value="personal" checked> 개인 소득공제 (휴대폰 번호)</label>
+            <label><input type="radio" name="receiptType" value="business"> 사업자 지출증빙 (사업자번호)</label>
+          </div>
+          <div class="form-group mt-10">
+            <div class="label-with-btn">
+              <label for="receipt-number" id="receipt-number-label">현금영수증 휴대폰 번호 (필수)</label>
+              <button type="button" id="copy-phone-to-receipt" class="btn-tiny">주문자 번호 그대로 쓰기</button>
+            </div>
+            <input id="receipt-number" type="tel" placeholder="숫자만 입력 (예: 01012345678)">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="payment-only-box">
+        <strong>결제 방법: 단순 계좌이체 (현금 입금 전용)</strong>
+        <p>카드 결제·외부 결제창 없이, 다음 화면의 계좌로 입금해 주시면 사장님이 입금을 확인한 뒤 주문을 최종 확정합니다.</p>
+      </div>
+
+      <p id="checkout-error" class="form-error" role="alert" hidden></p>
+
+      <div class="checkout-submit-row">
+        <button type="button" id="checkout-back-cart" class="btn-outline">장바구니로 돌아가기</button>
+        <button type="submit" class="btn-primary">주문서 생성 · 입금 계좌 보기</button>
+      </div>
+    </form>
+
+    <!-- Step 2: Bank Transfer & Confirm Request -->
+    <div id="transfer-step" class="order-dialog-body" hidden>
+      <div class="transfer-status-header">
+        <span class="status-badge badge-waiting" id="tr-order-status">입금 대기</span>
+        <span class="status-badge" id="tr-receipt-status">현금영수증 미발급</span>
+      </div>
+      <p class="transfer-order-id">주문번호: <strong id="tr-order-id"></strong></p>
+
+      <div class="bank-card">
+        <h3>계좌이체(현금 입금) 안내</h3>
+        <dl class="bank-dl">
+          <div><dt>입금할 금액</dt><dd><strong id="tr-amount" class="bank-amount"></strong></dd></div>
+          <div><dt>입금 계좌</dt><dd id="tr-account-text"></dd></div>
+          <div><dt>입금자명</dt><dd id="tr-depositor"></dd></div>
+          <div><dt>현금영수증</dt><dd id="tr-receipt-info"></dd></div>
+        </dl>
+        <div class="bank-copy-row">
+          <button type="button" id="btn-copy-account" class="btn-outline-sm">계좌 정보 복사</button>
+          <button type="button" id="btn-copy-amount" class="btn-outline-sm">금액 복사</button>
+          <button type="button" id="btn-copy-slip" class="btn-outline-sm">주문서 전체 복사</button>
+        </div>
+      </div>
+
+      <div class="transfer-guide">
+        <p><strong>입금 후 아래 버튼을 눌러 주세요!</strong></p>
+        <p>주문서가 자동으로 복사되며 고기처럼0819 카카오톡 1:1 채팅창이 열립니다. 붙여넣기 후 전송해 주시면 사장님이 입금 확인 후 <strong>주문을 최종 확정</strong>해 드립니다.</p>
+      </div>
+
+      <div class="transfer-cta-stack">
+        <button type="button" id="btn-send-kakao" class="kakao-action-btn">입금 완료 알림 · 주문서 복사 후 카톡 보내기</button>
+        <a href="tel:01086971527" class="btn-outline-full">전화로 입금 확인 요청 (010-8697-1527)</a>
+        <button type="button" id="btn-go-my-orders" class="btn-primary-full">내 주문 내역에서 상태 확인하기</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="menu-data">{"brand": "고기처럼0819", "menu_revision": "r_20261221T071750_b3660bfc", "order_config": {"orders_enabled": true, "payment_method": "단순 계좌이체 (현금 입금 전용)", "bank_name": "입금 은행 입력 예정", "account_number": "입금 계좌 입력 예정", "account_holder": "예금주 입력 예정", "account_ready": false, "kakao_chat_url": "https://open.kakao.com/o/s4lbxv2i", "store_phone": "010-8697-1527", "takeout_hours": "12:00 ~ 14:00 / 15:30 ~ 22:30 (휴게시간 14:30 ~ 15:30)", "prep_notice": "맵달삼겹살 조리 포장은 약 30분 소요됩니다. 입금 확인 후 주문을 최종 확정해 드립니다."}, "items": [{"id": "meat_01", "category": "고기 단품", "name_ko": "꼬들살(덜미살)", "price_krw": 15000, "takeout_price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333, "photo": "assets/ggodeul.jpg", "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "meat_02", "category": "고기 단품", "name_ko": "항정살", "price_krw": 16000, "takeout_price_krw": 16000, "weight_g": 180, "price_per_100g_krw": 8889, "photo": "assets/hangjeong.jpg", "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "meat_03", "category": "고기 단품", "name_ko": "양념뽈살", "price_krw": 15000, "takeout_price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "meat_04", "category": "고기 단품", "name_ko": "삼겹살", "price_krw": 15000, "takeout_price_krw": 15000, "weight_g": 180, "price_per_100g_krw": 8333, "photo": "assets/samgyeop.jpg", "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "meat_05", "category": "고기 단품", "name_ko": "양념갈비(멍석갈비)", "price_krw": 16000, "takeout_price_krw": 16000, "weight_g": 300, "price_per_100g_krw": 5333, "photo": "assets/galbi.jpg", "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "meat_06", "category": "고기 단품", "name_ko": "맵달삼겹살", "price_krw": 16000, "takeout_price_krw": 19000, "weight_g": 180, "price_per_100g_krw": 8889, "photo": "assets/mapdal.jpg", "is_alcohol": false, "takeout_note": "조리 완료 포장 19,000원 (굽기 전 180g 이상 · 반찬·포장·수저 포함 · 공깃밥/냉면 별도 · 준비 약 30분)"}, {"id": "assorted_01", "category": "모듬구이", "name_ko": "모듬구이 한판", "price_krw": 33000, "takeout_price_krw": 33000, "weight_g": 480, "price_per_100g_krw": 6875, "servings": 2.5, "photo": "assets/assorted.jpg", "is_alcohol": false, "takeout_note": "꼬들살·항정살·양념뽈살·삼겹살 구성 · 매장가 기준"}, {"id": "assorted_02", "category": "모듬구이", "name_ko": "모듬구이 중판", "price_krw": 39000, "takeout_price_krw": 39000, "weight_g": 580, "price_per_100g_krw": 6724, "servings": 3.0, "is_alcohol": false, "takeout_note": "꼬들살·항정살·양념뽈살·삼겹살 구성 · 매장가 기준"}, {"id": "assorted_03", "category": "모듬구이", "name_ko": "모듬구이 대판", "price_krw": 45000, "takeout_price_krw": 45000, "weight_g": 700, "price_per_100g_krw": 6429, "servings": 3.5, "is_alcohol": false, "takeout_note": "꼬들살·항정살·양념뽈살·삼겹살 구성 · 매장가 기준"}, {"id": "assorted_04", "category": "모듬구이", "name_ko": "모듬구이 왕판", "price_krw": 53000, "takeout_price_krw": 53000, "weight_g": 900, "price_per_100g_krw": 5889, "servings": 4.5, "is_alcohol": false, "takeout_note": "꼬들살·항정살·양념뽈살·삼겹살 구성 · 매장가 기준"}, {"id": "side_01", "category": "추가 메뉴 및 식사류", "name_ko": "볶음밥(불판 교체)", "price_krw": 3000, "takeout_price_krw": 3000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_02", "category": "추가 메뉴 및 식사류", "name_ko": "샐러드 추가", "price_krw": 2000, "takeout_price_krw": 2000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_03", "category": "추가 메뉴 및 식사류", "name_ko": "시골집 된장국 추가", "price_krw": 2000, "takeout_price_krw": 2000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_04", "category": "추가 메뉴 및 식사류", "name_ko": "계란찜 추가", "price_krw": 2000, "takeout_price_krw": 2000, "photo": "assets/egg.jpg", "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_05", "category": "추가 메뉴 및 식사류", "name_ko": "묵사발", "price_krw": 5000, "takeout_price_krw": 5000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_06", "category": "추가 메뉴 및 식사류", "name_ko": "공기밥", "price_krw": 1500, "takeout_price_krw": 1500, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_07", "category": "추가 메뉴 및 식사류", "name_ko": "즉석라면(셀프)", "price_krw": 4000, "takeout_price_krw": 4000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_08", "category": "추가 메뉴 및 식사류", "name_ko": "열무국수", "price_krw": 6000, "takeout_price_krw": 6000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_09", "category": "추가 메뉴 및 식사류", "name_ko": "물냉면", "price_krw": 6000, "takeout_price_krw": 6000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "side_10", "category": "추가 메뉴 및 식사류", "name_ko": "비빔냉면", "price_krw": 6000, "takeout_price_krw": 6000, "is_alcohol": false, "takeout_note": "매장가 기준 포장"}, {"id": "lunch_01", "category": "점심식사", "name_ko": "제육", "price_krw": 10000, "takeout_price_krw": 10000, "is_alcohol": false, "takeout_note": "점심 메뉴 · 매장가 기준 포장"}, {"id": "lunch_02", "category": "점심식사", "name_ko": "김치찌개", "price_krw": 10000, "takeout_price_krw": 10000, "is_alcohol": false, "takeout_note": "점심 메뉴 · 매장가 기준 포장"}, {"id": "lunch_03", "category": "점심식사", "name_ko": "열무국수/냉면", "price_krw": 10000, "takeout_price_krw": 10000, "is_alcohol": false, "takeout_note": "점심 메뉴 · 매장가 기준 포장"}, {"id": "drink_01", "category": "주류 및 음료", "name_ko": "산토리 하이볼", "price_krw": 11000, "takeout_price_krw": 11000, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_02", "category": "주류 및 음료", "name_ko": "하이볼 샷 추가", "price_krw": 4000, "takeout_price_krw": 4000, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_03", "category": "주류 및 음료", "name_ko": "토닉워터", "price_krw": 2000, "takeout_price_krw": 2000, "is_alcohol": false, "takeout_note": "음료 포장"}, {"id": "drink_04", "category": "주류 및 음료", "name_ko": "셀프 레드락 생맥주 소(280cc)", "price_krw": 3000, "takeout_price_krw": 3000, "volume_cc": 280, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_05", "category": "주류 및 음료", "name_ko": "셀프 레드락 생맥주 대(450cc)", "price_krw": 5000, "takeout_price_krw": 5000, "volume_cc": 450, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_06", "category": "주류 및 음료", "name_ko": "맥주", "price_krw": 5000, "takeout_price_krw": 5000, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_07", "category": "주류 및 음료", "name_ko": "소주", "price_krw": 5000, "takeout_price_krw": 5000, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_08", "category": "주류 및 음료", "name_ko": "청하", "price_krw": 6000, "takeout_price_krw": 6000, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_09", "category": "주류 및 음료", "name_ko": "국순당 생막걸리", "price_krw": 4500, "takeout_price_krw": 4500, "is_alcohol": true, "takeout_note": "주류 · 픽업 시 성인 신분증 확인 필수"}, {"id": "drink_10", "category": "주류 및 음료", "name_ko": "코카콜라", "price_krw": 2500, "takeout_price_krw": 2500, "is_alcohol": false, "takeout_note": "음료 포장"}, {"id": "drink_11", "category": "주류 및 음료", "name_ko": "제로콜라", "price_krw": 2500, "takeout_price_krw": 2500, "is_alcohol": false, "takeout_note": "음료 포장"}, {"id": "drink_12", "category": "주류 및 음료", "name_ko": "환타 파인애플", "price_krw": 2500, "takeout_price_krw": 2500, "is_alcohol": false, "takeout_note": "음료 포장"}, {"id": "drink_13", "category": "주류 및 음료", "name_ko": "환타 오렌지", "price_krw": 2500, "takeout_price_krw": 2500, "is_alcohol": false, "takeout_note": "음료 포장"}], "assorted_composition": ["꼬들살", "항정살", "양념뽈살", "삼겹살"], "base_table_setting": ["샐러드 또는 묵사발", "계란찜", "된장찌개"]}</script>
+</body>
+</html>

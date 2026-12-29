@@ -4,39 +4,121 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="까치산역의 특수부위(뒷고기) 전문점 고기처럼0819. 메뉴와 가격, 원형 불판 이야기, 돈키의 소식과 찾아오시는 길을 만나보세요.">
-  <meta property="og:title" content="고기처럼0819 · 한 점에 담은 정성">
-  <meta property="og:description" content="고기 한 점에도 정성을 담는다. 메뉴와 가게 이야기를 천천히 만나보세요.">
+  <meta name="description" content="까치산역의 특수부위(뒷고기) 전문점 고기처럼0819. 공식 36개 전체 메뉴 포장 주문(단순 계좌이체·현금영수증 선택), 원형 불판 이야기, 돈키의 소식과 오시는 길을 만나보세요.">
+  <meta property="og:title" content="고기처럼0819 · 전체 메뉴 포장 주문">
+  <meta property="og:description" content="고기 한 점에도 정성을 담는다. 공식 36개 전체 메뉴를 간편하게 포장 주문하세요.">
   <meta property="og:type" content="website">
-  <title>고기처럼0819 · 한 점에 담은 정성</title>
+  <title>고기처럼0819 · 한 점에 담은 정성 (포장 주문)</title>
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#menu">메뉴로 바로 가기</a>
+<a class="skip" href="#menu">포장 메뉴로 바로 가기</a>
 <header class="header" id="top">
   <a class="brand" href="#top" aria-label="고기처럼0819 처음으로">고기처럼<span>0819</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" type="button">메뉴 열기 <span aria-hidden="true">☰</span></button>
   <nav id="nav" aria-label="주 메뉴">
-    <a href="#story">가게 이야기</a><a href="#menu">메뉴</a><a href="#letter">돈키의 소식</a><a href="#visit">오시는 길</a>
+    <a href="#menu">포장 주문</a>
+    <a href="#my-orders">내 주문 확인</a>
+    <a href="#story">가게 이야기</a>
+    <a href="#letter">돈키의 소식</a>
+    <a href="#visit">오시는 길</a>
   </nav>
-  <span class="header-note">까치산역, 고기와 사람 사이</span>
+  <button id="header-cart-btn" class="header-cart-btn" type="button" aria-label="포장 장바구니 열기">
+    포장 장바구니 <span id="header-cart-count" class="cart-pill-count">0</span>
+  </button>
 </header>
+
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span class="small-seal" aria-hidden="true">정성</span> 까치산역 · 특수부위(뒷고기)</p>
       <h1 id="hero-title">고기 한 점에도<br><em>정성을</em> 담는다.</h1>
-      <p class="hero-intro">좋은 한 끼가 생각나는 날,<br>고기처럼0819에서 만나요.</p>
-      <a class="ink-button" href="#menu">메뉴 살펴보기 <span aria-hidden="true">＋</span></a>
+      <p class="hero-intro">공식 메뉴 36종 전체 포장 주문이 가능해요.<br>원하는 메뉴를 담고 계좌이체로 편하게 주문해 보세요.</p>
+      <div class="hero-cta-row">
+        <a class="ink-button" href="#menu">전체 메뉴 포장 주문 <span aria-hidden="true">＋</span></a>
+        <a class="ghost-link-btn" href="#my-orders">내 주문 · 영수증 확인</a>
+      </div>
       <div class="hero-foot"><span class="fine-line"></span><span>고기지기 돈키의 작은 가게</span></div>
     </div>
     <figure class="hero-art hero-menu-board">
       <div class="photo-window"><button id="hero-zoom-open" class="hero-zoom-trigger" type="button" aria-label="고기처럼0819 공식 메뉴판 크게 보기"><img class="hero-photo" src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 (시골집 된장국 추가 2,000원 반영)" fetchpriority="high"></button></div>
       <figcaption><span>고기처럼0819 공식 메뉴판</span><button id="hero-zoom-btn" type="button">크게 보기 ＋</button></figcaption>
     </figure>
-    <div class="hero-bottom"><span>고기처럼0819</span><a href="#story">천천히, 가게 이야기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN STATION</span></div>
+    <div class="hero-bottom"><span>고기처럼0819</span><a href="#menu">전체 36개 메뉴 포장 주문하기 <span aria-hidden="true">↓</span></a><span>SEOUL · KKACHISAN STATION</span></div>
+  </section>
+
+  <section class="menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="section-wrap">
+      <div class="menu-heading">
+        <div>
+          <p class="section-kicker"><span class="red-mark"></span> 전체 36개 메뉴 포장 주문</p>
+          <h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2>
+        </div>
+        <p>메뉴를 누르면 상세 설명을 볼 수 있고,<br><strong>[포장 담기]</strong>로 원하는 만큼 바로 담을 수 있어요.</p>
+      </div>
+
+      <div class="takeout-notice-box" role="note" aria-label="포장 주문 안내">
+        <p><strong>포장 주문 안내 (단순 계좌이체 전용)</strong></p>
+        <ul>
+          <li>결제는 카드·복잡한 결제 없이 <strong>단순 계좌이체(현금 입금)</strong>로만 진행합니다.</li>
+          <li>주문서 작성 시 <strong>현금영수증 발급 신청 / 미발급</strong>을 선택할 수 있으며, 입금 확인 후 주문을 최종 확정합니다.</li>
+          <li><strong>맵달삼겹살 조리 포장</strong>은 반찬·수저·포장 포함 <strong>19,000원</strong>(약 30분 소요)이며, 나머지 35종은 공식 매장가 기준입니다.</li>
+          <li>주류 포함 포장 주문은 <strong>매장 픽업 시 성인 신분증 확인</strong>이 필수입니다. · 포장 접수: 12:00~14:00 / 15:30~22:30</li>
+        </ul>
+      </div>
+
+      <div class="menu-tools">
+        <div class="category-tabs" role="group" aria-label="메뉴 종류">
+          <button type="button" data-category="전체" aria-pressed="true">전체 (36)</button>
+          <button type="button" data-category="고기 단품" aria-pressed="false">고기 단품</button>
+          <button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button>
+          <button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button>
+          <button type="button" data-category="점심식사" aria-pressed="false">점심</button>
+          <button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button>
+        </div>
+        <div class="menu-search-group">
+          <a href="https://open.kakao.com/o/s4lbxv2i" class="kakao-inline-btn" target="_blank" rel="noopener noreferrer">궁금하면 카톡으로 물어보세요</a>
+          <label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+        </div>
+      </div>
+
+      <p id="menu-count" class="menu-count" aria-live="polite">전체 메뉴 · 36가지</p>
+      <div class="menu-grid" id="menu-grid">{{MENU_CARDS}}</div>
+      <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
+      <div class="menu-bottom">
+        <p>모듬구이에는 꼬들살 · 항정살 · 양념뽈살 · 삼겹살이 함께합니다.</p>
+        <p>금액 단위 원 · 고기 중량 g · 모든 메뉴를 개별 선택해 포장 장바구니에 담을 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="orders-section" id="my-orders" aria-labelledby="my-orders-title">
+    <div class="section-wrap">
+      <div class="orders-head">
+        <div>
+          <p class="section-kicker"><span class="red-mark"></span> 주문 및 현금영수증 상태 확인</p>
+          <h2 id="my-orders-title">내 포장 주문 <em>확인.</em></h2>
+        </div>
+        <p>입금 확인 후 주문이 최종 확정되며,<br><strong>영수증 처리 상태</strong>와 <strong>현금영수증 미발급 상태</strong>를 한눈에 확인할 수 있어요.</p>
+      </div>
+
+      <div id="my-orders-list" class="orders-list" aria-live="polite"></div>
+
+      <div class="confirm-sync-box">
+        <details>
+          <summary>사장님께 받은 주문 확정 코드 반영하기 (선택)</summary>
+          <p class="sync-help">카톡으로 받은 <code>[GOGI-CONFIRM-CODE:...]</code> 문구를 붙여 넣으면 이 화면의 주문 확정·영수증 상태가 바로 반영됩니다.</p>
+          <div class="sync-input-row">
+            <label for="confirm-code-input" class="sr-only">주문 확정 코드 입력</label>
+            <input id="confirm-code-input" type="text" placeholder="[GOGI-CONFIRM-CODE:...] 문구를 붙여 넣으세요">
+            <button id="apply-confirm-code-btn" type="button" class="btn-secondary">상태 반영</button>
+          </div>
+          <p id="confirm-code-msg" class="inline-feedback" aria-live="polite"></p>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section class="story section-wrap" id="story" aria-labelledby="story-title">
@@ -48,25 +130,222 @@
     <div class="landscape" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 130 Q90 110 150 118 T310 98 Q370 85 440 110 T600 94 Q670 75 710 93 T840 82 Q940 110 1010 91 T1200 100 L1200 150 L0 150Z" fill="#dddcd2"/><path d="M0 144 Q100 135 200 142 T440 123 Q500 115 575 132 T760 121 Q830 100 890 120 T1200 116 L1200 150 L0 150Z" fill="#c8cec3" opacity=".6"/></svg></div>
   </section>
 
-  <section class="menu-section" id="menu" aria-labelledby="menu-title">
-    <div class="section-wrap">
-      <div class="menu-heading"><div><p class="section-kicker"><span class="red-mark"></span> 메뉴를 만나다</p><h2 id="menu-title">오늘은, <em>어떤 한 점.</em></h2></div><p>이름을 누르면 자세히 볼 수 있어요. <br>가격과 중량을 함께 살펴보세요.</p></div>
-      <div class="menu-tools"><div class="category-tabs" role="group" aria-label="메뉴 종류"><button type="button" data-category="고기 단품" aria-pressed="true">고기 단품</button><button type="button" data-category="모듬구이" aria-pressed="false">모듬구이</button><button type="button" data-category="추가 메뉴 및 식사류" aria-pressed="false">식사·추가</button><button type="button" data-category="점심식사" aria-pressed="false">점심</button><button type="button" data-category="주류 및 음료" aria-pressed="false">주류·음료</button><button type="button" data-category="전체" aria-pressed="false">전체</button></div><div class="menu-search-group"><a href="https://open.kakao.com/o/s4lbxv2i" class="kakao-inline-btn" target="_blank" rel="noopener noreferrer">궁금하면 카톡으로 물어보세요</a><label class="search-label"><span class="sr-only">메뉴 이름 찾기</span><input id="menu-search" type="search" placeholder="메뉴 이름 찾기" autocomplete="off"><span aria-hidden="true">⌕</span></label></div></div>
-      <p id="menu-count" class="menu-count" aria-live="polite">전체 36개 메뉴</p>
-      <div class="menu-grid" id="menu-grid">{{MENU_CARDS}}</div>
-      <p id="menu-empty" class="menu-empty" hidden>찾으시는 메뉴가 없어요. 다른 이름으로 찾아보세요.</p>
-      <div class="menu-bottom"><p>모듬구이에는 꼬들살 · 항정살 · 양념뽈살 · 삼겹살이 함께합니다.</p><p>금액 단위 원 · 고기 중량 g · 메뉴를 선택하면 상세 정보를 볼 수 있어요.</p></div>
-    </div>
-  </section>
-
   <section class="grill section-wrap" aria-labelledby="grill-title"><div class="grill-copy"><p class="section-kicker"><span class="red-mark"></span> 불판 위의 작은 이야기</p><h2 id="grill-title">고기는 굽고,<br>된장국은 <em>따뜻하게.</em></h2><p>고기 드시다가 된장국 한 숟갈, 좋잖아요.<br>반합은 불판 오른쪽 자리에 끼워 두세요.<br>고기 굽는 쪽과 불을 따로 조절할 수 있어요.</p><p>옆에서는 김치와 콩나물도 함께 구워 보세요.<br>처음 오셨다면 돈키에게 편하게 물어봐 주세요.</p></div><div class="grill-note"><div class="note-seal" aria-hidden="true">온기</div><p>한 상을<br>천천히<br>즐기는 시간.</p><span>고기처럼0819의 식탁에서</span></div></section>
 
   <section class="letter-section" id="letter" aria-labelledby="letter-title"><div class="section-wrap letter-layout"><div><p class="section-kicker"><span class="red-mark"></span> 가게 소식 · 11</p><h2 id="letter-title">돈키가 보내는<br><em>짧은 편지.</em></h2></div><article class="letter-paper"><span class="letter-label">이웃님들께</span><h3>고기 드시다가,<br>된장국 한 숟갈.</h3><p>이웃님들, 돈키입니다.</p><p>고기 굽는 동안 된장국도 따뜻하게 드시면 좋겠어서,<br class="desktop-br"> 반합을 불판 옆에 둘 수 있게 준비했어요.</p><p>오늘 저녁, 편하게 들러주세요.<br>반갑게 맞겠습니다.</p><p class="letter-sign">고기지기 돈키 드림</p><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">가게 이야기 더 읽기 <span aria-hidden="true">＋</span></a></article></div></section>
 
-  <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
+  <section class="visit section-wrap" id="visit" aria-labelledby="visit-title"><div><p class="section-kicker"><span class="red-mark"></span> 찾아오시는 길</p><h2 id="visit-title">오늘의 식탁에서<br><em>기다릴게요.</em></h2><p class="visit-intro">서울 강서구 화곡동 강서로18다길 21, 1층<br>고기처럼0819</p><a class="ink-button" href="https://m.place.naver.com/restaurant/1619083987/home" target="_blank" rel="noopener noreferrer">네이버에서 길찾기·예약 <span aria-hidden="true">＋</span></a></div><div class="visit-details"><dl><div><dt>영업시간</dt><dd>매일 12:00 – 24:00</dd></div><div><dt>쉬어가는 시간</dt><dd>14:30 – 15:30</dd></div><div><dt>포장 접수</dt><dd>12:00 – 14:00 / 15:30 – 22:30</dd></div><div><dt>전화 문의</dt><dd><a href="tel:01086971527">010-8697-1527</a></dd></div><div><dt>가게 이야기</dt><dd><a href="https://blog.naver.com/cok123" target="_blank" rel="noopener noreferrer">네이버 블로그</a></dd></div></dl><p>방문 전 변경된 안내는 네이버에서 확인해 주세요.</p></div></section>
 </main>
-<footer><a class="brand" href="#top">고기처럼<span>0819</span></a><p>한 점에 담은 정성, 함께하는 한 끼.</p><span>© 고기처럼0819</span><a class="back-top" href="#top" aria-label="맨 위로">↑</a></footer>
-<dialog id="menu-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button><div id="detail-image"></div><p id="detail-category" class="section-kicker"></p><h2 id="detail-title"></h2><p id="detail-meta" class="detail-meta"></p><p id="detail-price" class="detail-price"></p><p id="detail-description"></p><p id="detail-extra" class="detail-extra" hidden></p><div class="detail-actions"><div class="monki-qr-box"><img src="assets/monki_qr.png" width="110" height="110" alt="먼키(MONKI) 가입용 QR코드" loading="lazy"><p>휴대폰 카메라로 스캔해 먼키에 가입해 보세요</p></div></div></div></dialog>
-<dialog id="menu-board-dialog" class="board-dialog" aria-labelledby="board-dialog-title"><div class="board-dialog-inner"><div class="board-dialog-bar"><h2 id="board-dialog-title">고기처럼0819 공식 메뉴판</h2><button id="board-dialog-close" class="dialog-close" type="button" aria-label="메뉴판 크게 보기 닫기">×</button></div><img src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 크게 보기"></div></dialog>
+
+<footer>
+  <a class="brand" href="#top">고기처럼<span>0819</span></a>
+  <p>한 점에 담은 정성, 함께하는 한 끼.</p>
+  <a class="admin-footer-link" href="admin.html">사장님 주문관리</a>
+  <span>© 고기처럼0819</span>
+  <a class="back-top" href="#top" aria-label="맨 위로">↑</a>
+</footer>
+
+<!-- Sticky Floating Cart Bar -->
+<div id="cart-bar" class="cart-bar" hidden>
+  <div class="cart-bar-inner">
+    <div class="cart-bar-summary">
+      <span class="cart-bar-badge" id="cart-bar-count">0개</span>
+      <strong id="cart-bar-total">0원</strong>
+    </div>
+    <button id="cart-bar-open" type="button" class="cart-bar-btn">장바구니 보기 · 포장 주문하기</button>
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Menu Detail Modal -->
+<dialog id="menu-dialog" aria-labelledby="detail-title">
+  <div class="dialog-inner">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="메뉴 상세 닫기">×</button>
+    <div id="detail-image"></div>
+    <p id="detail-category" class="section-kicker"></p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta" class="detail-meta"></p>
+    <p id="detail-price" class="detail-price"></p>
+    <p id="detail-description"></p>
+    <p id="detail-extra" class="detail-extra" hidden></p>
+    <div class="detail-order-action">
+      <button id="detail-add-cart" type="button" class="btn-primary-full">이 메뉴 포장 장바구니 담기</button>
+    </div>
+    <div class="detail-actions">
+      <div class="monki-qr-box">
+        <img src="assets/monki_qr.png" width="110" height="110" alt="먼키(MONKI) 가입용 QR코드" loading="lazy">
+        <p>휴대폰 카메라로 스캔해 먼키에 가입해 보세요</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Menu Board Zoom Modal -->
+<dialog id="menu-board-dialog" class="board-dialog" aria-labelledby="board-dialog-title">
+  <div class="board-dialog-inner">
+    <div class="board-dialog-bar">
+      <h2 id="board-dialog-title">고기처럼0819 공식 메뉴판</h2>
+      <button id="board-dialog-close" class="dialog-close" type="button" aria-label="메뉴판 크게 보기 닫기">×</button>
+    </div>
+    <img src="assets/menu-board.png" width="1123" height="1588" alt="고기처럼0819 공식 메뉴판 크게 보기">
+  </div>
+</dialog>
+
+<!-- Cart Modal -->
+<dialog id="cart-dialog" class="order-dialog" aria-labelledby="cart-dialog-title">
+  <div class="order-dialog-inner">
+    <div class="order-dialog-bar">
+      <h2 id="cart-dialog-title">포장 장바구니</h2>
+      <button id="cart-dialog-close" class="dialog-close" type="button" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="order-dialog-body">
+      <div id="cart-items-list" class="cart-items-list"></div>
+      <div id="cart-alcohol-warn" class="warn-banner" hidden>
+        주류 메뉴가 포함되어 있습니다. <strong>매장 픽업 시 성인 신분증 확인</strong>이 필요합니다.
+      </div>
+      <div class="cart-totals-box" id="cart-totals-box">
+        <div class="cart-total-row"><span>결제 방식</span><strong>단순 계좌이체 (현금 입금 전용)</strong></div>
+        <div class="cart-total-row"><span>총 선택 수량</span><strong id="cart-total-qty">0개</strong></div>
+        <div class="cart-total-row grand"><span>총 입금 예정 금액</span><strong id="cart-total-amount">0원</strong></div>
+      </div>
+    </div>
+    <div class="order-dialog-foot">
+      <button id="cart-clear-btn" type="button" class="btn-outline">장바구니 비우기</button>
+      <button id="cart-checkout-btn" type="button" class="btn-primary">포장 주문서 작성하기 →</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Checkout & Bank Transfer Modal -->
+<dialog id="checkout-dialog" class="order-dialog" aria-labelledby="checkout-dialog-title">
+  <div class="order-dialog-inner">
+    <div class="order-dialog-bar">
+      <h2 id="checkout-dialog-title">포장 주문서 작성</h2>
+      <button id="checkout-dialog-close" class="dialog-close" type="button" aria-label="주문서 닫기">×</button>
+    </div>
+
+    <!-- Step 1: Form -->
+    <form id="checkout-form" class="order-dialog-body" novalidate>
+      <div class="checkout-summary" id="checkout-summary"></div>
+
+      <div class="form-group">
+        <label for="order-customer-name">주문자 성함 (필수)</label>
+        <input id="order-customer-name" name="customerName" type="text" required placeholder="예: 홍길동" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="order-depositor-name">입금자명 (주문자 성함과 다를 때만 입력)</label>
+        <input id="order-depositor-name" name="depositorName" type="text" placeholder="비워 두시면 주문자 성함과 동일하게 접수됩니다">
+      </div>
+
+      <div class="form-group">
+        <label for="order-phone">연락처 휴대폰 번호 (필수)</label>
+        <input id="order-phone" name="phone" type="tel" required placeholder="예: 010-1234-5678" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="order-pickup-time">포장 수령 희망 시간 (필수)</label>
+        <select id="order-pickup-time" name="pickupTime">
+          <option value="30분 후 수령">약 30분 후 수령</option>
+          <option value="45분 후 수령">약 45분 후 수령</option>
+          <option value="1시간 후 수령">약 1시간 후 수령</option>
+          <option value="직접 입력">직접 시간 입력</option>
+        </select>
+        <input id="order-pickup-custom" type="text" class="mt-8" placeholder="예: 오늘 저녁 7시 30분" hidden>
+        <p class="field-hint">포장 접수 시간: 12:00~14:00 / 15:30~22:30 (휴게시간 14:30~15:30)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="order-memo">요청사항 (선택)</label>
+        <input id="order-memo" name="memo" type="text" placeholder="예: 수저 2개 챙겨주세요, 덜 맵게 부탁드려요">
+      </div>
+
+      <fieldset class="receipt-fieldset">
+        <legend>현금영수증 발급 신청 여부 (필수 선택)</legend>
+        <div class="receipt-radio-grid">
+          <label class="receipt-option">
+            <input type="radio" name="cashReceipt" value="not_requested" checked>
+            <span>
+              <strong>현금영수증 미발급</strong>
+              <small>현금 입금만 진행 (번호 입력 없음)</small>
+            </span>
+          </label>
+          <label class="receipt-option">
+            <input type="radio" name="cashReceipt" value="requested">
+            <span>
+              <strong>현금영수증 발급 신청</strong>
+              <small>입금 확인 완료 후 1회 발급 처리</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="receipt-details-box" class="receipt-details-box" hidden>
+          <div class="receipt-type-row">
+            <label><input type="radio" name="receiptType" value="personal" checked> 개인 소득공제 (휴대폰 번호)</label>
+            <label><input type="radio" name="receiptType" value="business"> 사업자 지출증빙 (사업자번호)</label>
+          </div>
+          <div class="form-group mt-10">
+            <div class="label-with-btn">
+              <label for="receipt-number" id="receipt-number-label">현금영수증 휴대폰 번호 (필수)</label>
+              <button type="button" id="copy-phone-to-receipt" class="btn-tiny">주문자 번호 그대로 쓰기</button>
+            </div>
+            <input id="receipt-number" type="tel" placeholder="숫자만 입력 (예: 01012345678)">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="payment-only-box">
+        <strong>결제 방법: 단순 계좌이체 (현금 입금 전용)</strong>
+        <p>카드 결제·외부 결제창 없이, 다음 화면의 계좌로 입금해 주시면 사장님이 입금을 확인한 뒤 주문을 최종 확정합니다.</p>
+      </div>
+
+      <p id="checkout-error" class="form-error" role="alert" hidden></p>
+
+      <div class="checkout-submit-row">
+        <button type="button" id="checkout-back-cart" class="btn-outline">장바구니로 돌아가기</button>
+        <button type="submit" class="btn-primary">주문서 생성 · 입금 계좌 보기</button>
+      </div>
+    </form>
+
+    <!-- Step 2: Bank Transfer & Confirm Request -->
+    <div id="transfer-step" class="order-dialog-body" hidden>
+      <div class="transfer-status-header">
+        <span class="status-badge badge-waiting" id="tr-order-status">입금 대기</span>
+        <span class="status-badge" id="tr-receipt-status">현금영수증 미발급</span>
+      </div>
+      <p class="transfer-order-id">주문번호: <strong id="tr-order-id"></strong></p>
+
+      <div class="bank-card">
+        <h3>계좌이체(현금 입금) 안내</h3>
+        <dl class="bank-dl">
+          <div><dt>입금할 금액</dt><dd><strong id="tr-amount" class="bank-amount"></strong></dd></div>
+          <div><dt>입금 계좌</dt><dd id="tr-account-text"></dd></div>
+          <div><dt>입금자명</dt><dd id="tr-depositor"></dd></div>
+          <div><dt>현금영수증</dt><dd id="tr-receipt-info"></dd></div>
+        </dl>
+        <div class="bank-copy-row">
+          <button type="button" id="btn-copy-account" class="btn-outline-sm">계좌 정보 복사</button>
+          <button type="button" id="btn-copy-amount" class="btn-outline-sm">금액 복사</button>
+          <button type="button" id="btn-copy-slip" class="btn-outline-sm">주문서 전체 복사</button>
+        </div>
+      </div>
+
+      <div class="transfer-guide">
+        <p><strong>입금 후 아래 버튼을 눌러 주세요!</strong></p>
+        <p>주문서가 자동으로 복사되며 고기처럼0819 카카오톡 1:1 채팅창이 열립니다. 붙여넣기 후 전송해 주시면 사장님이 입금 확인 후 <strong>주문을 최종 확정</strong>해 드립니다.</p>
+      </div>
+
+      <div class="transfer-cta-stack">
+        <button type="button" id="btn-send-kakao" class="kakao-action-btn">입금 완료 알림 · 주문서 복사 후 카톡 보내기</button>
+        <a href="tel:01086971527" class="btn-outline-full">전화로 입금 확인 요청 (010-8697-1527)</a>
+        <button type="button" id="btn-go-my-orders" class="btn-primary-full">내 주문 내역에서 상태 확인하기</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script type="application/json" id="menu-data">{{MENU_JSON}}</script>
-</body></html>
+</body>
+</html>
