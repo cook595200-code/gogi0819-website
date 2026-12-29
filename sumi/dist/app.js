@@ -888,13 +888,13 @@
     const open = navToggle.getAttribute('aria-expanded') !== 'true';
     navToggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-    navToggle.firstChild.textContent = open ? '메뉴 닫기 ' : '메뉴 열기 ';
+    navToggle.firstChild.textContent = open ? '닫기 ' : '메뉴 ';
   });
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) {
       nav.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.firstChild.textContent = '메뉴 열기 ';
+      navToggle.firstChild.textContent = '메뉴 ';
     }
   });
 
